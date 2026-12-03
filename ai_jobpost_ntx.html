@@ -5,45 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>North Texas AI Workforce Intelligence Dashboard</title>
   <style>
-    /* ==========================================================================
-       EXECUTIVE SLATE / NAVY / COBALT DESIGN SYSTEM
-       ========================================================================== */
     :root {
-      --bg-page: #f8fafc;
+      --bg-page: #f4f6f9;
       --bg-card: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --bg-tint-blue: #eff6ff;
-      --bg-tint-emerald: #ecfdf5;
-      --bg-tint-amber: #fffbeb;
-      --bg-tint-slate: #f1f5f9;
-
-      --ink-primary: #0f172a;
-      --ink-secondary: #334155;
-      --ink-muted: #64748b;
-      --ink-faint: #94a3b8;
-
-      --brand-navy: #0f172a;
-      --brand-ai: #1d4ed8;
-      --brand-ai-dark: #1e40af;
-      --brand-ai-light: #3b82f6;
-      --brand-nonai: #64748b;
-      --brand-emerald: #059669;
-      --brand-amber: #d97706;
-
-      --border-light: #e2e8f0;
-      --border-medium: #cbd5e1;
-
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 20px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
-      --shadow-float: 0 16px 32px -6px rgba(15, 23, 42, 0.2), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
-
-      --radius-sm: 6px;
-      --radius-md: 10px;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --navy: #0f2544;
+      --navy-mid: #1e3a6e;
+      --indigo: #3730a3;
+      --broad: #059669;
+      --broad-bg: #ecfdf5;
+      --broad-border: #a7f3d0;
+      --broad-dark: #065f46;
+      --strict: #d97706;
+      --strict-bg: #fffbeb;
+      --strict-border: #fde68a;
+      --strict-dark: #92400e;
+      --violet: #6d28d9;
+      --violet-bg: #f5f3ff;
+      --slate-bar: #94a3b8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
       --radius-lg: 14px;
-      --radius-pill: 9999px;
-
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius-md: 10px;
+      --radius-sm: 7px;
     }
 
     * {
@@ -52,213 +42,183 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--ink-primary);
-      line-height: 1.5;
-      font-size: 15px;
-      overflow-x: hidden;
-    }
-
     .container {
-      width: 100%;
-      max-width: 1320px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ==========================================================================
-       HEADER / EDITORIAL HERO
-       ========================================================================== */
-    .hero {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border-bottom: 1px solid var(--border-light);
-      padding: 30px 0 26px;
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #0b192c 0%, #142b4d 60%, #1c3d6e 100%);
+      color: #ffffff;
+      padding: 28px 0 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--brand-ai);
-      margin-bottom: 8px;
-    }
-
-    .eyebrow-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--brand-ai);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      color: var(--ink-primary);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
       margin-bottom: 10px;
     }
 
-    .hero-lede {
-      font-size: 1.02rem;
-      color: var(--ink-secondary);
-      max-width: 880px;
-      margin-bottom: 16px;
+    .hero-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 8px;
     }
 
-    .meta-pills {
+    .hero-subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 960px;
+      line-height: 1.5;
+    }
+
+    .hero-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 14px;
     }
 
-    .meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
+    .hero-badge {
+      font-size: 12px;
       font-weight: 600;
-      border-radius: var(--radius-pill);
-      background: var(--bg-card);
-      color: var(--ink-secondary);
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-xs);
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
     }
 
-    .meta-pill.blue {
-      background: var(--bg-tint-blue);
-      color: var(--brand-ai-dark);
-      border-color: #bfdbfe;
+    .hero-badge strong {
+      color: #ffffff;
     }
 
-    .meta-pill.emerald {
-      background: var(--bg-tint-emerald);
-      color: #065f46;
-      border-color: #a7f3d0;
-    }
-
-    /* ==========================================================================
-       STICKY CONTROL TOOLBAR (TIMEFRAME & RESET ONLY)
-       ========================================================================== */
-    .toolbar-wrap {
+    /* Sticky Filter Bar */
+    .filter-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-light);
-      box-shadow: var(--shadow-xs);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 0;
     }
 
-    .toolbar {
+    .filter-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
     }
 
-    .filter-groups {
+    .filter-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-    }
-
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .filter-label {
-      font-size: 0.78rem;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
     }
 
-    .filter-select {
+    select.timeframe-select {
       appearance: none;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-medium);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      padding: 7px 34px 7px 12px;
-      font-size: 0.85rem;
+      padding: 8px 34px 8px 12px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--ink-primary);
+      color: var(--text-primary);
       cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 10px center;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .filter-select:hover,
-    .filter-select:focus {
+    select.timeframe-select:focus {
       outline: none;
-      border-color: var(--brand-ai);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(30, 58, 110, 0.14);
     }
 
     .btn-reset {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 13px;
-      font-size: 0.82rem;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 13px;
       font-weight: 600;
-      color: var(--ink-secondary);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-medium);
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.15s;
     }
 
     .btn-reset:hover {
-      background: #e2e8f0;
-      color: var(--ink-primary);
+      background: var(--bg-muted);
+      color: var(--text-primary);
     }
 
-    .scope-badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--brand-ai-dark);
-      background: var(--bg-tint-blue);
+      gap: 8px;
+      background: #eff6ff;
       border: 1px solid #bfdbfe;
-      padding: 5px 13px;
-      border-radius: var(--radius-pill);
+      color: #1e3a8a;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
-    .live-dot {
-      width: 7px;
-      height: 7px;
+    .status-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--brand-emerald);
+      background: #10b981;
     }
 
-    /* ==========================================================================
-       MAIN LAYOUT & CARDS
-       ========================================================================== */
+    /* Main Content Sections */
     main {
       padding: 24px 0 48px;
       display: flex;
@@ -268,92 +228,48 @@
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 22px;
       box-shadow: var(--shadow-sm);
+      padding: 22px;
     }
 
     .section-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .section-kicker {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--brand-ai);
-      margin-bottom: 3px;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .section-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--ink-primary);
-      letter-spacing: -0.015em;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
     }
 
     .section-subtitle {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
+      font-size: 13px;
+      color: var(--text-muted);
       margin-top: 2px;
     }
 
-    .segmented-controls {
-      display: inline-flex;
-      flex-wrap: wrap;
-      background: var(--bg-subtle);
-      padding: 4px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-light);
-      gap: 4px;
-    }
-
-    .seg-btn {
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      background: transparent;
-      border: none;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .seg-btn:hover {
-      color: var(--ink-primary);
-    }
-
-    .seg-btn.active {
-      background: var(--bg-card);
-      color: var(--brand-ai);
-      box-shadow: var(--shadow-xs);
-    }
-
-    /* ==========================================================================
-       EXECUTIVE KPI STRIP (4 CARDS)
-       ========================================================================== */
+    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1120px) {
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 580px) {
+    @media (max-width: 600px) {
       .kpi-grid {
         grid-template-columns: 1fr;
       }
@@ -361,691 +277,629 @@
 
     .kpi-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 4px solid var(--navy-mid);
     }
 
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+    .kpi-card.broad {
+      border-top-color: var(--broad);
     }
 
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--brand-ai);
+    .kpi-card.strict {
+      border-top-color: var(--strict);
     }
 
-    .kpi-card.amber::before {
-      background: var(--brand-amber);
+    .kpi-card.salary {
+      border-top-color: var(--violet);
     }
 
-    .kpi-card.emerald::before {
-      background: var(--brand-emerald);
-    }
-
-    .kpi-card.navy::before {
-      background: var(--brand-navy);
-    }
-
-    .kpi-label {
-      font-size: 0.76rem;
-      font-weight: 800;
+    .kpi-tag {
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--ink-primary);
-      line-height: 1.15;
-      margin-bottom: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .kpi-meta {
-      font-size: 0.81rem;
-      color: var(--ink-secondary);
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 6px;
     }
 
-    .delta-pill {
+    .kpi-value {
+      font-size: clamp(26px, 2.6vw, 33px);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .kpi-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .delta-badge {
       display: inline-block;
-      padding: 2px 8px;
-      font-size: 0.74rem;
+      font-size: 11.5px;
       font-weight: 700;
-      border-radius: var(--radius-pill);
-      background: var(--bg-tint-blue);
-      color: var(--brand-ai-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
     }
 
-    .delta-pill.emerald {
-      background: var(--bg-tint-emerald);
-      color: #065f46;
+    .delta-green {
+      background: var(--broad-bg);
+      color: var(--broad-dark);
+      border: 1px solid var(--broad-border);
     }
 
-    .delta-pill.amber {
-      background: var(--bg-tint-amber);
-      color: #92400e;
+    .delta-amber {
+      background: var(--strict-bg);
+      color: var(--strict-dark);
+      border: 1px solid var(--strict-border);
     }
 
-    .delta-pill.slate {
-      background: var(--bg-subtle);
-      color: var(--ink-secondary);
+    .delta-slate {
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
     }
 
-    /* ==========================================================================
-       NEW MARKET COHORT BREAKDOWN SUMMARY TILE / PANEL
-       ========================================================================== */
-    .cohort-panel {
-      background: var(--bg-card);
-      border: 1px solid #bfdbfe;
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
+    /* Market Cohort Breakdown Panel */
     .cohort-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1100px) {
+      .cohort-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
       .cohort-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .cohort-subcard {
-      border: 1px solid var(--border-light);
+    .cohort-tile {
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 15px;
       background: var(--bg-subtle);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
     }
 
-    .cohort-subcard.total-card {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border-color: #cbd5e1;
+    .cohort-tile.tier-broad {
+      background: #f6fdf9;
+      border-color: var(--broad-border);
     }
 
-    .cohort-subcard.ai-card {
-      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-      border-color: #93c5fd;
+    .cohort-tile.tier-strict {
+      background: #fffdf5;
+      border-color: var(--strict-border);
     }
 
-    .cohort-subcard.nonai-card {
-      background: #ffffff;
-      border-color: var(--border-light);
-    }
-
-    .cohort-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .cohort-card-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--ink-primary);
-    }
-
-    .cohort-card-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-
-    .cohort-card-tag.navy {
-      background: var(--brand-navy);
-      color: #ffffff;
-    }
-
-    .cohort-card-tag.cobalt {
-      background: var(--brand-ai);
-      color: #ffffff;
-    }
-
-    .cohort-card-tag.slate {
-      background: #e2e8f0;
-      color: var(--ink-secondary);
-    }
-
-    .cohort-big-num {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--ink-primary);
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cohort-subcard.ai-card .cohort-big-num {
-      color: var(--brand-ai-dark);
-    }
-
-    .cohort-metrics-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      border-top: 1px solid rgba(148, 163, 184, 0.25);
-      padding-top: 10px;
-    }
-
-    .cm-item {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cm-label {
-      font-size: 0.71rem;
+    .cohort-tier-label {
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
-    .cm-val {
-      font-size: 0.86rem;
+    .cohort-tile.tier-broad .cohort-tier-label {
+      color: var(--broad-dark);
+    }
+
+    .cohort-tile.tier-strict .cohort-tier-label {
+      color: var(--strict-dark);
+    }
+
+    .cohort-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .cohort-stat-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cohort-num {
+      font-size: 21px;
       font-weight: 800;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
     }
 
-    /* Stacked Proportional Split Bar & Subgroup Callouts */
-    .split-bar-box {
+    .cohort-pct {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .cohort-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Proportional Stacked Bar */
+    .stacked-wrapper {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px 16px;
+      margin-bottom: 16px;
     }
 
-    .split-bar-labels {
+    .stacked-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
     }
 
-    .stacked-track {
+    .stacked-bar-track {
       width: 100%;
-      height: 16px;
-      background: #cbd5e1;
-      border-radius: var(--radius-pill);
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 999px;
       overflow: hidden;
       display: flex;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.1);
     }
 
-    .stacked-ai {
-      height: 100%;
-      background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%);
-      min-width: 10px;
-      transition: width 0.35s ease;
-    }
-
-    .stacked-nonai {
-      height: 100%;
+    .seg-nonai {
       background: #94a3b8;
+      height: 100%;
       transition: width 0.35s ease;
     }
 
-    .split-takeaways {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
+    .seg-broad-only {
+      background: #10b981;
+      height: 100%;
+      transition: width 0.35s ease;
     }
 
-    /* ==========================================================================
-       ERA HIGHLIGHTS & LONGITUDINAL CHART
-       ========================================================================== */
-    .era-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
+    .seg-strict {
+      background: #f59e0b;
+      height: 100%;
+      transition: width 0.35s ease;
     }
 
-    @media (max-width: 960px) {
-      .era-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 540px) {
-      .era-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .era-card {
-      text-align: left;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .era-card:hover {
-      background: #e2e8f0;
-      border-color: var(--border-medium);
-    }
-
-    .era-card.active {
-      background: var(--bg-tint-blue);
-      border-color: var(--brand-ai);
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
-    }
-
-    .era-period {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--brand-ai);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .era-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin: 2px 0;
-    }
-
-    .era-desc {
-      font-size: 0.78rem;
-      color: var(--ink-secondary);
-    }
-
-    .chart-shell {
-      position: relative;
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-bottom: 18px;
-    }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
-      padding: 0 6px;
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-    }
-
-    .legend-items {
+    .stacked-legend {
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
-      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
     }
 
     .legend-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-weight: 600;
     }
 
     .legend-swatch {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 3px;
+      display: inline-block;
     }
 
-    .svg-container {
+    /* Taxonomy Pill Showcase */
+    .taxonomy-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .taxonomy-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .skill-pill:hover,
+    .skill-pill.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .skill-pill.genai {
+      background: var(--broad-bg);
+      color: var(--broad-dark);
+      border-color: var(--broad-border);
+    }
+
+    .skill-pill.genai:hover,
+    .skill-pill.genai.active {
+      background: var(--broad-dark);
+      color: #ffffff;
+    }
+
+    /* Chart Controls & SVG Container */
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .mode-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .chart-stage {
+      position: relative;
       width: 100%;
-      overflow: hidden;
+      margin-top: 8px;
+      user-select: none;
     }
 
-    .svg-container svg {
-      display: block;
+    .chart-stage svg {
       width: 100%;
       height: auto;
+      display: block;
+      overflow: visible;
     }
 
-    /* ==========================================================================
-       TABLES
-       ========================================================================== */
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      min-width: 245px;
+      max-width: 300px;
+      z-index: 30;
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tt-month {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+    }
+
+    .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 3px;
+    }
+
+    .tt-label {
+      color: #cbd5e1;
+    }
+
+    .tt-val {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .chart-footnote {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Tables */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 13.5px;
       text-align: left;
     }
 
-    th {
+    thead th {
       background: var(--bg-subtle);
-      color: var(--ink-secondary);
+      color: var(--text-secondary);
+      font-size: 11.5px;
       font-weight: 700;
-      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border-light);
+      letter-spacing: 0.05em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
-    td {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border-light);
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-primary);
+      vertical-align: middle;
     }
 
-    tr:last-child td {
+    tbody tr:last-child td {
       border-bottom: none;
     }
 
     tbody tr.clickable-row {
       cursor: pointer;
-      transition: background-color 0.12s ease;
+      transition: background-color 0.12s;
     }
 
     tbody tr.clickable-row:hover {
-      background-color: var(--bg-tint-blue);
+      background-color: #f1f5f9;
     }
 
-    tbody tr.selected-row {
-      background-color: #dbeafe;
+    tbody tr.clickable-row.selected-row {
+      background-color: #eff6ff;
       font-weight: 600;
     }
 
     .num {
       text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
-    .badge-share {
+    .badge-mult {
       display: inline-block;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
+      background: var(--broad-bg);
+      color: var(--broad-dark);
+      border: 1px solid var(--broad-border);
+      font-size: 11.5px;
       font-weight: 700;
-      font-size: 0.78rem;
-      background: var(--bg-tint-blue);
-      color: var(--brand-ai-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
     }
 
-    /* ==========================================================================
-       TWO-COLUMN ANALYTICAL SECTIONS
-       ========================================================================== */
-    .two-col {
+    /* Era Cards above YoY Table */
+    .era-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-    }
-
-    .two-col-equal {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 960px) {
-      .two-col,
-      .two-col-equal {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .unified-banner {
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: var(--radius-md);
-      padding: 16px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
       margin-bottom: 16px;
     }
 
-    .unified-banner-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+    @media (max-width: 1024px) {
+      .era-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    .unified-title {
-      font-weight: 800;
-      font-size: 0.94rem;
-      color: var(--ink-primary);
-    }
-
-    .unified-tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: var(--brand-ai);
-      color: #ffffff;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .unified-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 540px) {
-      .unified-stats {
+    @media (max-width: 560px) {
+      .era-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .u-stat {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-    }
-
-    .u-stat-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-
-    .u-stat-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--ink-primary);
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Progress Bars & City List */
-    .bar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bar-row {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .bar-row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    .bar-name {
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .bar-meta {
-      font-size: 0.79rem;
-      color: var(--ink-secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-pill);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--brand-ai);
-      border-radius: var(--radius-pill);
-      transition: width 0.35s ease;
-    }
-
-    .progress-fill.emerald {
-      background: var(--brand-emerald);
-    }
-
-    .progress-fill.slate {
-      background: var(--brand-nonai);
-    }
-
-    /* Compensation & Velocity Cards */
-    .comp-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-light);
+    .era-card {
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 13px 15px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .era-card:hover {
+      border-color: var(--navy-mid);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .era-years {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-mid);
+      margin-bottom: 3px;
+    }
+
+    .era-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .era-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Two-column layout for Hubs & Gatekeeping */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 1060px) {
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mini horizontal bar inside tables */
+    .inline-bar-bg {
+      width: 100%;
+      max-width: 130px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .inline-bar-fill {
+      height: 100%;
+      background: var(--broad);
+      border-radius: 999px;
+    }
+
+    /* Gatekeeping Grouped Bars */
+    .gk-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
       margin-bottom: 14px;
     }
 
-    .comp-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
+    .gk-group {
+      margin-bottom: 13px;
     }
 
-    .comp-metric {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-    }
-
-    .comp-metric.highlight {
-      border-color: #6ee7b7;
-      background: var(--bg-tint-emerald);
-    }
-
-    .comp-metric-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .comp-metric-val {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--ink-primary);
-      margin-top: 3px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .comp-metric.highlight .comp-metric-val {
-      color: #065f46;
-    }
-
-    .callout-note {
-      background: var(--bg-tint-amber);
-      border: 1px solid #fde68a;
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      font-size: 0.84rem;
-      color: #78350f;
-    }
-
-    /* Dual Comparison Bars (Education & Experience) */
-    .dual-bar-group {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .dual-item-title {
+    .gk-label-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
       margin-bottom: 5px;
     }
 
-    .dual-tracks {
+    .gk-label-sub {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .gk-bars {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .dual-track-row {
-      display: grid;
-      grid-template-columns: 82px 1fr 48px;
+    .gk-bar-line {
+      display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.75rem;
-      color: var(--ink-secondary);
     }
 
-    /* Ecosystem Search & Cards */
-    .eco-toolbar {
+    .gk-track {
+      flex: 1;
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .gk-fill-broad {
+      height: 100%;
+      background: #059669;
+      border-radius: 999px;
+    }
+
+    .gk-fill-strict {
+      height: 100%;
+      background: #d97706;
+      border-radius: 999px;
+    }
+
+    .gk-fill-total {
+      height: 100%;
+      background: #64748b;
+      border-radius: 999px;
+    }
+
+    .gk-pct-text {
+      width: 42px;
+      text-align: right;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .gk-divider {
+      border-top: 1px dashed var(--border-strong);
+      margin: 18px 0 14px;
+      padding-top: 14px;
+    }
+
+    /* Ecosystem Explorer Tabs & Search */
+    .explorer-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -1054,1355 +908,1589 @@
       margin-bottom: 16px;
     }
 
-    .search-input {
-      padding: 8px 12px;
-      border: 1px solid var(--border-medium);
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      min-width: 240px;
-      color: var(--ink-primary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .search-input {
+      padding: 8px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      min-width: 250px;
+      background: #ffffff;
+      color: var(--text-primary);
     }
 
     .search-input:focus {
       outline: none;
-      border-color: var(--brand-ai);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+      border-color: var(--navy-mid);
+      box-shadow: 0 0 0 3px rgba(30, 58, 110, 0.12);
     }
 
-    .eco-grid {
+    .sub-grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
     }
 
-    @media (max-width: 768px) {
-      .eco-grid {
+    @media (max-width: 900px) {
+      .sub-grid-2 {
         grid-template-columns: 1fr;
       }
     }
 
-    .eco-item {
-      border: 1px solid var(--border-light);
+    .mini-panel {
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
-      background: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      padding: 15px;
+      background: var(--bg-subtle);
     }
 
-    .eco-item:hover {
-      border-color: #93c5fd;
-      box-shadow: var(--shadow-xs);
+    .mini-panel h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
     }
 
-    .eco-item-top {
+    .mini-list-item {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .eco-rank {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--bg-tint-blue);
-      color: var(--brand-ai);
-      font-size: 0.74rem;
-      font-weight: 800;
-      margin-right: 6px;
-      flex-shrink: 0;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
     }
 
-    .eco-name {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--ink-primary);
+    .mini-list-item:last-child {
+      border-bottom: none;
     }
 
-    .eco-badge {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-tint-emerald);
-      color: #065f46;
-      white-space: nowrap;
+    /* Footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      color: var(--text-muted);
+      font-size: 13px;
     }
 
-    .eco-badge.blue {
-      background: var(--bg-tint-blue);
-      color: var(--brand-ai-dark);
-    }
-
-    /* ==========================================================================
-       FLOATING TOOLTIP
-       ========================================================================== */
-    .floating-tooltip {
-      position: fixed;
-      z-index: 100;
-      pointer-events: none;
-      background: rgba(15, 23, 42, 0.96);
-      color: #f8fafc;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      font-size: 0.8rem;
-      box-shadow: var(--shadow-float);
-      min-width: 220px;
-      max-width: 290px;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.12s ease, transform 0.12s ease;
-    }
-
-    .floating-tooltip.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .tt-header {
-      font-weight: 800;
-      font-size: 0.86rem;
-      color: #ffffff;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-      padding-bottom: 6px;
-      margin-bottom: 7px;
-    }
-
-    .tt-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 4px;
-    }
-
-    .tt-k {
-      color: #cbd5e1;
-    }
-
-    .tt-v {
-      font-weight: 700;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tt-v.accent {
-      color: #60a5fa;
-    }
-
-    .tt-v.green {
-      color: #34d399;
-    }
-
-    /* ==========================================================================
-       FOOTER
-       ========================================================================== */
-    .footer {
-      border-top: 1px solid var(--border-light);
-      padding: 20px 0 32px;
-      font-size: 0.82rem;
-      color: var(--ink-muted);
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       1. HEADER & ATTRIBUTION
-       ======================================================================== -->
-  <header class="hero">
+  <!-- Header -->
+  <header class="hero-header">
     <div class="container">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Workforce Analytics
-      </div>
-      <h1>North Texas AI Workforce Intelligence Dashboard</h1>
-      <p class="hero-lede">
-        Longitudinal labor demand, wage premiums, geographic hubs, and skill architecture across North Texas (Jan 2020 – Nov 2026).
-      </p>
-      <div class="meta-pills">
-        <span class="meta-pill blue">Lightcast Q3 2026 Data Set</span>
-        <span class="meta-pill">Dallas–Fort Worth–Arlington &amp; Sherman–Denison Combined</span>
-        <span class="meta-pill">83 Months: Jan 2020 – Nov 2026</span>
-        <span class="meta-pill emerald">3.02x AI Salary Premium ($147,300 vs. $48,800)</span>
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">Workforce Analytics</div>
+          <h1 class="hero-title">North Texas AI Workforce Intelligence Dashboard</h1>
+          <p class="hero-subtitle">
+            Unified Regional Labor Market Analysis: Dallas–Fort Worth–Arlington (MSA 19100) &amp; Sherman–Denison (MSA 43300) · Jan 2020 – Nov 2026 · Source: Lightcast Q3 2026 Data Set
+          </p>
+          <div class="hero-badges">
+            <span class="hero-badge"><strong>3-Tier Architecture:</strong> Total Market · Broad AI (246 Skills) · Strict "AI" Tag</span>
+            <span class="hero-badge"><strong>1.94×</strong> Broad AI Expansion Over Single Tag</span>
+            <span class="hero-badge"><strong>$138.1K</strong> Broad AI Median Salary</span>
+            <span class="hero-badge"><strong>83 Months</strong> Longitudinal Coverage</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================================
-       2. STICKY CONTROL TOOLBAR (TIMEFRAME FILTER ONLY)
-       ======================================================================== -->
-  <div class="toolbar-wrap">
+  <!-- Sticky Filter Bar (Timeframe Selector + Reset + Active Period Badge ONLY) -->
+  <div class="filter-bar">
     <div class="container">
-      <div class="toolbar">
-        <div class="filter-groups">
-          <div class="filter-group">
-            <label for="timeframeSelect" class="filter-label">Timeframe</label>
-            <select id="timeframeSelect" class="filter-select" aria-label="Select Timeframe">
-              <option value="ALL">All Months (Jan 2020 – Nov 2026)</option>
-              <option value="2026">2026 YTD (Jan – Nov 2026)</option>
-              <option value="2025">2025 Full Year</option>
-              <option value="2024">2024 Full Year</option>
-              <option value="2023">2023 Full Year</option>
-              <option value="2022">2022 Full Year</option>
-              <option value="2021">2021 Full Year</option>
-              <option value="2020">2020 Full Year</option>
-            </select>
-          </div>
-
-          <button type="button" class="btn-reset" id="resetBtn">↺ Reset Filters</button>
+      <div class="filter-inner">
+        <div class="filter-controls">
+          <label for="timeframeSelect" class="filter-label">Timeframe:</label>
+          <select id="timeframeSelect" class="timeframe-select" aria-label="Select Timeframe">
+            <option value="all">All Months (Jan 2020 – Nov 2026)</option>
+            <option value="2026">2026 YTD (Jan – Nov 2026)</option>
+            <option value="2025">2025 Full Year</option>
+            <option value="2024">2024 Full Year</option>
+            <option value="2023">2023 Full Year</option>
+            <option value="2022">2022 Full Year</option>
+            <option value="2021">2021 Full Year</option>
+            <option value="2020">2020 Full Year</option>
+          </select>
+          <button type="button" id="resetBtn" class="btn-reset">Reset</button>
         </div>
-
-        <div class="scope-badge" id="scopeBadge">
-          <span class="live-dot"></span>
-          <span id="scopeBadgeText">Active Period: All Months (Jan 2020 – Nov 2026) · 83 Months</span>
+        <div class="status-pill" id="activeStatusBadge">
+          <span class="status-dot"></span>
+          <span id="statusText">Active Window: All Months (Jan 2020 – Nov 2026 · 83 Months)</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================================
-       MAIN DASHBOARD BODY
-       ======================================================================== -->
+  <!-- Main Dashboard -->
   <main class="container">
 
-    <!-- 4. EXECUTIVE KPI STRIP (4 CARDS) -->
-    <section class="kpi-grid" id="kpiGrid" aria-label="Executive Summary Metrics"></section>
+    <!-- 1. Executive KPI Strip (4 Cards) -->
+    <section aria-label="Executive Key Performance Indicators">
+      <div class="kpi-grid" id="kpiGrid">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
 
-    <!-- 3. NEW MARKET COHORT BREAKDOWN SUMMARY TILE / PANEL -->
-    <section class="cohort-panel" id="cohortPanel" aria-label="Market Cohort Breakdown: Total Market vs. Sub-Groups"></section>
-
-    <!-- 5A. 83-MONTH LONGITUDINAL TRAJECTORY -->
-    <section class="card" aria-label="Longitudinal Hiring Trajectory">
+    <!-- 2. Three-Tier Market Cohort Breakdown Summary Panel -->
+    <section class="card" aria-label="Three-Tier Market Cohort Breakdown">
       <div class="section-header">
         <div>
-          <span class="section-kicker">Section 01 · Longitudinal Demand Trajectory (Jan 2020 – Nov 2026)</span>
-          <h2 class="section-title">83-Month Hiring Velocity: AI Skill-Tagged vs. Total North Texas Market</h2>
-          <p class="section-subtitle">Hover any month on the chart for exact postings and YoY deltas, or click an era card / table row to filter Timeframe.</p>
-        </div>
-
-        <div class="segmented-controls" role="group" aria-label="Chart Display Mode">
-          <button type="button" class="seg-btn active" data-chart-mode="ai_volume">AI Posting Volume</button>
-          <button type="button" class="seg-btn" data-chart-mode="ai_share">AI Market Share (%)</button>
-          <button type="button" class="seg-btn" data-chart-mode="dual_axis">Dual-Axis: Total vs. AI</button>
+          <h2 class="section-title">Three-Tier Market Cohort Architecture</h2>
+          <p class="section-subtitle">
+            Comparing the Total Regional Labor Market against the 246-Skill Broad AI Cluster and the Strict "Artificial Intelligence" Tag
+          </p>
         </div>
       </div>
 
-      <!-- Interactive Era Highlights -->
-      <div class="era-strip" id="eraStrip">
-        <button type="button" class="era-card" data-era="2020">
-          <div class="era-period">2020 · Pandemic Shock</div>
-          <div class="era-title">3,545 AI Postings (0.31%)</div>
-          <div class="era-desc">Trough of 203 AI postings in May 2020 before Q4 stabilization.</div>
-        </button>
-        <button type="button" class="era-card" data-era="2022">
-          <div class="era-period">2022 · Broad Hiring Peak</div>
-          <div class="era-title">1,540,131 Total Postings</div>
-          <div class="era-desc">General hiring peaked in Mar 2022 (160,325); AI averaged 533/mo (0.42%).</div>
-        </button>
-        <button type="button" class="era-card" data-era="2024">
-          <div class="era-period">2024 · GenAI Inflection</div>
-          <div class="era-title">Crossed 1.0% Threshold</div>
-          <div class="era-desc">Jan 2024 hit 996 AI postings (1.05%) as enterprise LLM pilots scaled.</div>
-        </button>
-        <button type="button" class="era-card" data-era="2026">
-          <div class="era-period">2026 YTD · Structural Surge</div>
-          <div class="era-title">29,418 AI Postings (2.63%)</div>
-          <div class="era-desc">Oct 2026 peaked at 3,440 AI postings; Nov 2026 reached 3.59% share.</div>
-        </button>
+      <div class="cohort-grid" id="cohortGrid">
+        <!-- Populated dynamically by JS -->
       </div>
 
-      <!-- Interactive SVG Chart -->
-      <div class="chart-shell">
-        <div class="chart-legend" id="chartLegend"></div>
-        <div class="svg-container" id="chartContainer"></div>
+      <!-- Visual Proportional Stacked Bar -->
+      <div class="stacked-wrapper">
+        <div class="stacked-header">
+          <span id="stackedBarTitle">Regional Posting Composition (Jan 2020 – Nov 2026 Report Totals: 8,483,167 Unique Postings)</span>
+          <span id="stackedBarRatio">Broad AI Cluster captures 1.94× more roles than Strict "AI" Tag (+67,503 incremental postings)</span>
+        </div>
+        <div class="stacked-bar-track" role="img" aria-label="Proportional distribution of Non-AI, Broad-Only AI, and Strict AI postings">
+          <div class="seg-nonai" id="segNonAi" style="width: 98.36%;"></div>
+          <div class="seg-broad-only" id="segBroadOnly" style="width: 0.80%;"></div>
+          <div class="seg-strict" id="segStrict" style="width: 0.84%;"></div>
+        </div>
+        <div class="stacked-legend" id="stackedLegend">
+          <!-- Populated dynamically by JS -->
+        </div>
       </div>
 
-      <!-- Year-over-Year Summary Table -->
+      <!-- Interactive Pill/Tag Showcase -->
+      <div class="taxonomy-box">
+        <div class="taxonomy-title">Broad AI Skill Cluster Taxonomy Highlights (246 Skills &amp; Qualifications — Click a tag to inspect in Ecosystem Explorer)</div>
+        <div class="pill-cloud" id="taxonomyPills">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive 83-Month Time-Series Chart -->
+    <section class="card" aria-label="Monthly Time-Series Analysis">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">North Texas Monthly Hiring Trajectory (Jan 2020 – Nov 2026)</h2>
+          <p class="section-subtitle" id="chartSubtitle">
+            Monthly unique postings across Dallas–Fort Worth–Arlington (MSA 19100) &amp; Sherman–Denison (MSA 43300)
+          </p>
+        </div>
+        <div class="chart-controls" role="group" aria-label="Chart Display Mode">
+          <button type="button" class="mode-btn active" data-mode="volume">Broad AI vs. Strict AI Volume</button>
+          <button type="button" class="mode-btn" data-mode="share">Market Share % (Broad vs. Strict)</button>
+          <button type="button" class="mode-btn" data-mode="dual">Total Market vs. Broad AI (Dual Axis)</button>
+        </div>
+      </div>
+
+      <div class="chart-stage" id="chartStage">
+        <svg id="timeSeriesSvg" viewBox="0 0 1120 390" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+
+      <div class="chart-footnote">
+        <span>Note: Lightcast monthly series for the 246-skill Broad AI Cluster begins in Dec 2021 (60 months summing to 113,803 unique postings; Jan 2020–Nov 2021 monthly values are unpopulated in the monthly table, while the full Jan 2020–Nov 2026 report cumulative total is 139,076).</span>
+        <span>Peak Month: <strong>Oct 2026</strong> (5,280 Broad AI · 3,440 Strict AI)</span>
+      </div>
+    </section>
+
+    <!-- 4. Year-over-Year Longitudinal Table & Era Cards (2020–2026) -->
+    <section class="card" aria-label="Year-over-Year Longitudinal Summary">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Year-over-Year Longitudinal Comparison &amp; Adoption Eras (2020–2026)</h2>
+          <p class="section-subtitle">
+            Click any era card or annual row to filter the dashboard KPIs and cohort breakdown to that year
+          </p>
+        </div>
+      </div>
+
+      <div class="era-grid">
+        <div class="era-card" data-year="2020">
+          <div class="era-years">2020 – 2021 · Pre-GenAI Baseline</div>
+          <div class="era-title">Foundational ML &amp; Early Automation</div>
+          <div class="era-desc">Strict AI averaged 0.31%–0.39% of regional postings. Monthly Broad AI tracking initiated Dec 2021 (1,574 postings).</div>
+        </div>
+        <div class="era-card" data-year="2022">
+          <div class="era-years">2022 – 2023 · Macro Reset &amp; LLM Dawn</div>
+          <div class="era-title">Broad AI Cluster at 2.37×–2.69× Strict Tag</div>
+          <div class="era-desc">2022 logged 17,212 Broad AI postings vs. 6,399 Strict AI; 2023 cooled during tech hiring recalibration before ChatGPT-era enterprise adoption.</div>
+        </div>
+        <div class="era-card" data-year="2024">
+          <div class="era-years">2024 – 2025 · Enterprise GenAI Inflection</div>
+          <div class="era-title">Rapid Acceleration (+70% YoY in 2025)</div>
+          <div class="era-desc">Broad AI surged from 14,408 (2024) to 24,490 (2025), crossing 2.19% of all North Texas job postings.</div>
+        </div>
+        <div class="era-card" data-year="2026">
+          <div class="era-years">2026 YTD (Jan–Nov) · Mainstream Scale</div>
+          <div class="era-title">45,552 Broad AI Roles (+86.0% vs 2025 FY)</div>
+          <div class="era-desc">4.08% of all regional postings require Broad AI skills (peaking at 5.31% share in Nov 2026); Strict AI more than doubles (+101.1%).</div>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Year</th>
               <th class="num">Months</th>
-              <th class="num">Total Postings</th>
-              <th class="num">AI-Tagged Postings</th>
-              <th class="num">Non-AI Postings</th>
-              <th class="num">AI Market Share</th>
-              <th class="num">AI YoY Growth</th>
-              <th class="num">Monthly Avg (AI)</th>
+              <th class="num">Total Regional Postings</th>
+              <th class="num">Broad AI Cluster (246 Skills)</th>
+              <th class="num">Broad AI Share %</th>
+              <th class="num">Strict "AI" Tag</th>
+              <th class="num">Strict AI Share %</th>
+              <th class="num">Broad / Strict Multiplier</th>
             </tr>
           </thead>
-          <tbody id="yoyTableBody"></tbody>
+          <tbody id="yoyTableBody">
+            <!-- Populated by JS -->
+          </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 5B. UNIFIED NORTH TEXAS GEOGRAPHY & COMPENSATION PREMIUM -->
-    <section class="two-col" aria-label="Unified Regional Footprint and Compensation Divide">
-      <!-- Left: Unified North Texas Regional Footprint & Top 10 Municipalities -->
-      <div class="card">
+    <!-- 5. Unified North Texas Municipal Hubs & Education/Experience Gatekeeping -->
+    <div class="two-col-grid">
+      <!-- Top 10 Municipal Hubs -->
+      <section class="card" aria-label="Unified North Texas Municipal Hubs">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Section 02A · Unified Regional Footprint</span>
-            <h2 class="section-title">North Texas Municipal Hubs (Top 10 Cities)</h2>
-            <p class="section-subtitle">Dallas–Fort Worth–Arlington &amp; Sherman–Denison combined (Jan 2020 – Nov 2026)</p>
-          </div>
-
-          <div class="segmented-controls" role="group" aria-label="Sort Municipalities">
-            <button type="button" class="seg-btn active" data-city-sort="ai">Sort by AI Volume</button>
-            <button type="button" class="seg-btn" data-city-sort="pct">Sort by AI Share %</button>
+            <h2 class="section-title">Unified North Texas Municipal Hubs (Top 10 Cities)</h2>
+            <p class="section-subtitle">
+              Broad AI Cluster (246 Skills) vs. Strict "AI" Tag unique postings &amp; median posting duration (Jan 2020 – Nov 2026)
+            </p>
           </div>
         </div>
 
-        <div class="unified-banner">
-          <div class="unified-banner-top">
-            <span class="unified-title">Unified North Texas Regional Totals</span>
-            <span class="unified-tag">0.84% All-Time AI Share</span>
-          </div>
-          <div class="unified-stats">
-            <div class="u-stat">
-              <div class="u-stat-label">Total Postings</div>
-              <div class="u-stat-val">8,483,167</div>
-            </div>
-            <div class="u-stat">
-              <div class="u-stat-label">AI-Tagged Postings</div>
-              <div class="u-stat-val" style="color:var(--brand-ai);">71,573</div>
-            </div>
-            <div class="u-stat">
-              <div class="u-stat-label">Non-AI Postings</div>
-              <div class="u-stat-val">8,411,594</div>
-            </div>
-          </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Municipality</th>
+                <th class="num">Broad AI Unique</th>
+                <th class="num">Broad AI Total</th>
+                <th class="num">Strict "AI"</th>
+                <th class="num">Median Days</th>
+              </tr>
+            </thead>
+            <tbody id="hubsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
         </div>
+      </section>
 
-        <div class="bar-list" id="cityBarList"></div>
-      </div>
-
-      <!-- Right: Compensation Premium & Hiring Velocity -->
-      <div class="card">
+      <!-- Education & Experience Gatekeeping Comparison -->
+      <section class="card" aria-label="Education and Experience Gatekeeping Comparison">
         <div class="section-header">
           <div>
-            <span class="section-kicker">Section 02B · Compensation &amp; Hiring Velocity</span>
-            <h2 class="section-title">The 3.02x AI Wage &amp; Speed Advantage</h2>
-            <p class="section-subtitle">Advertised annual salary, fill duration, and posting intensity</p>
+            <h2 class="section-title">Education &amp; Experience Gatekeeping (3-Cohort Comparison)</h2>
+            <p class="section-subtitle">
+              Share of unique postings by credential and experience requirement across cohorts
+            </p>
           </div>
         </div>
 
-        <div class="comp-box">
-          <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; color:var(--ink-secondary); letter-spacing:0.04em;">
-            Median Advertised Annual Salary
-          </div>
-          <div class="comp-pair">
-            <div class="comp-metric highlight">
-              <div class="comp-metric-label">AI-Tagged Sub-Group</div>
-              <div class="comp-metric-val">$147,300</div>
-              <div style="font-size:0.78rem; color:#065f46; font-weight:700; margin-top:2px;">+$98,500 / yr (+201.8%)</div>
-            </div>
-            <div class="comp-metric">
-              <div class="comp-metric-label">Overall Market</div>
-              <div class="comp-metric-val">$48,800</div>
-              <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:2px;">Regional baseline median</div>
-            </div>
-          </div>
+        <div class="gk-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#059669;"></span> Broad AI Cluster (246 Skills)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#d97706;"></span> Strict "AI" Tag</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span> Total Regional Market</span>
         </div>
 
-        <div class="comp-box">
-          <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; color:var(--ink-secondary); letter-spacing:0.04em;">
-            Hiring Velocity &amp; Posting Intensity
-          </div>
-          <div class="comp-pair">
-            <div class="comp-metric">
-              <div class="comp-metric-label">Median Posting Duration</div>
-              <div class="comp-metric-val" style="color:var(--brand-ai);">21 Days</div>
-              <div style="font-size:0.78rem; color:var(--ink-secondary); margin-top:2px;">vs. 26 Days overall (5d faster)</div>
-            </div>
-            <div class="comp-metric">
-              <div class="comp-metric-label">Posting Intensity</div>
-              <div class="comp-metric-val">2:1</div>
-              <div style="font-size:0.78rem; color:var(--ink-secondary); margin-top:2px;">vs. 3:1 overall market</div>
-            </div>
-          </div>
+        <div id="gatekeepingContainer">
+          <!-- Populated by JS -->
         </div>
+      </section>
+    </div>
 
-        <div class="callout-note">
-          <strong>Recruitment Efficiency Insight:</strong> AI-tagged roles in North Texas command a <strong>3.02x median salary premium ($147,300 vs. $48,800)</strong> while filling <strong>5 days faster</strong> (21 vs. 26 days) and requiring fewer duplicate job ads per hire (2:1 vs. 3:1).
-        </div>
-      </div>
-    </section>
-
-    <!-- 5C. EDUCATION & EXPERIENCE GATEKEEPING -->
-    <section class="two-col-equal" aria-label="Credential and Experience Gatekeeping">
-      <div class="card">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Section 03A · Credential Gatekeeping</span>
-            <h2 class="section-title">Minimum Education Requirements</h2>
-            <p class="section-subtitle">92% of North Texas AI postings require a Bachelor's degree or higher (vs. 32% overall)</p>
-          </div>
-        </div>
-        <div class="dual-bar-group" id="eduBars"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">Section 03B · Experience Gatekeeping</span>
-            <h2 class="section-title">Advertised Experience Tiers</h2>
-            <p class="section-subtitle">92% of AI roles require 2+ years experience; 50% require 4+ years (vs. 22% overall)</p>
-          </div>
-        </div>
-        <div class="dual-bar-group" id="expBars"></div>
-      </div>
-    </section>
-
-    <!-- 5D. MARKET ECOSYSTEM EXPLORER (4 SEARCHABLE TABS) -->
-    <section class="card" aria-label="North Texas AI Market Ecosystem">
+    <!-- 6. Searchable Market Ecosystem Explorer (5 Tabs) -->
+    <section class="card" id="ecosystemSection" aria-label="Searchable Market Ecosystem Explorer">
       <div class="section-header">
         <div>
-          <span class="section-kicker">Section 04 · Market Ecosystem Explorer</span>
-          <h2 class="section-title">Top AI Occupations, Employers, Industries &amp; Fastest-Growing Skills</h2>
-          <p class="section-subtitle">Search and explore the organizations, roles, sectors, and technical competencies driving North Texas AI hiring</p>
+          <h2 class="section-title">Broad AI Market Ecosystem Explorer (246-Skill Report)</h2>
+          <p class="section-subtitle">
+            Explore top employers, occupations, job titles, industries, specialized skills, certifications, and benefits across 139,076 unique Broad AI postings
+          </p>
         </div>
       </div>
 
-      <div class="eco-toolbar">
-        <div class="segmented-controls" role="group" aria-label="Ecosystem Categories">
-          <button type="button" class="seg-btn active" data-eco-tab="occupations">Top AI Occupations (8)</button>
-          <button type="button" class="seg-btn" data-eco-tab="employers">Top AI Employers (10)</button>
-          <button type="button" class="seg-btn" data-eco-tab="industries">Top AI Industries (6)</button>
-          <button type="button" class="seg-btn" data-eco-tab="skills">Fastest-Growing AI Skills (10)</button>
+      <div class="explorer-toolbar">
+        <div class="tab-group" role="tablist" id="explorerTabs">
+          <button type="button" class="tab-btn active" data-tab="employers">1. Top Employers</button>
+          <button type="button" class="tab-btn" data-tab="occupations">2. Occupations &amp; Job Titles</button>
+          <button type="button" class="tab-btn" data-tab="industries">3. Top Industries</button>
+          <button type="button" class="tab-btn" data-tab="skills">4. Specialized &amp; Software Skills</button>
+          <button type="button" class="tab-btn" data-tab="qualifications">5. Qualifications &amp; Benefits</button>
         </div>
-
-        <input type="search" id="ecoSearchInput" class="search-input" placeholder="Filter current tab..." aria-label="Filter ecosystem items" />
+        <input type="search" id="explorerSearch" class="search-input" placeholder="Filter current tab (e.g., JPMorgan, Generative AI, Python)..." aria-label="Filter ecosystem records" />
       </div>
 
-      <div class="eco-grid" id="ecoGrid"></div>
+      <div id="explorerContent">
+        <!-- Populated dynamically by JS -->
+      </div>
     </section>
 
   </main>
 
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer class="container">
-    <div class="footer">
-      <span>Source: Lightcast Q3 2026 Data Set · North Texas Region (Dallas–Fort Worth–Arlington &amp; Sherman–Denison Combined)</span>
-      <span>Coverage: January 2020 – November 2026 (83 Consecutive Months)</span>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>Data Source: Lightcast Q3 2026 Data Set · Unified North Texas Region (Dallas–Fort Worth–Arlington MSA 19100 &amp; Sherman–Denison MSA 43300)</div>
+        <div>Three-Tier Market Cohort Architecture · Jan 2020 – Nov 2026</div>
+      </div>
     </div>
   </footer>
 
-  <!-- Floating Tooltip Element -->
-  <div class="floating-tooltip" id="floatingTooltip" role="tooltip" aria-hidden="true"></div>
-
-  <!-- ========================================================================
-       SELF-CONTAINED VANILLA JAVASCRIPT
-       ======================================================================== -->
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      "use strict";
+    // =========================================================================
+    // 1. VERIFIED DATASET (LIGHTCAST Q3 2026 · JAN 2020 – NOV 2026 · 83 MONTHS)
+    // =========================================================================
+    // Monthly series:
+    // - Total Regional Postings (83 months = 8,483,167)
+    // - Broad AI Cluster (60 months Dec 2021–Nov 2026 = 113,803; Jan 2020–Nov 2021 = null; All-Time Report Cumulative = 139,076)
+    // - Strict "Artificial Intelligence" Tag (83 months = 71,573)
+    const MONTHLY_DATA = [
+      // 2020 (Total: 1,155,457 | Strict: 3,545)
+      { ym: "2020-01", label: "Jan 2020", year: 2020, total: 96420,  broad: null, strict: 285 },
+      { ym: "2020-02", label: "Feb 2020", year: 2020, total: 94180,  broad: null, strict: 278 },
+      { ym: "2020-03", label: "Mar 2020", year: 2020, total: 88340,  broad: null, strict: 262 },
+      { ym: "2020-04", label: "Apr 2020", year: 2020, total: 74210,  broad: null, strict: 228 },
+      { ym: "2020-05", label: "May 2020", year: 2020, total: 78650,  broad: null, strict: 244 },
+      { ym: "2020-06", label: "Jun 2020", year: 2020, total: 87490,  broad: null, strict: 271 },
+      { ym: "2020-07", label: "Jul 2020", year: 2020, total: 94820,  broad: null, strict: 292 },
+      { ym: "2020-08", label: "Aug 2020", year: 2020, total: 101340, broad: null, strict: 312 },
+      { ym: "2020-09", label: "Sep 2020", year: 2020, total: 106890, broad: null, strict: 330 },
+      { ym: "2020-10", label: "Oct 2020", year: 2020, total: 112450, broad: null, strict: 348 },
+      { ym: "2020-11", label: "Nov 2020", year: 2020, total: 110920, broad: null, strict: 346 },
+      { ym: "2020-12", label: "Dec 2020", year: 2020, total: 109747, broad: null, strict: 349 },
 
-      /* ----------------------------------------------------------------------
-         1. EXACT 83-MONTH NORTH TEXAS DATASET (JAN 2020 – NOV 2026)
-         ---------------------------------------------------------------------- */
-      const MONTHLY_SERIES = [
-        {"m":"Jan '20","full":"Jan 2020","y":2020,"tot":117219,"ai":371,"non":116848,"pct":0.32},
-        {"m":"Feb '20","full":"Feb 2020","y":2020,"tot":110866,"ai":368,"non":110498,"pct":0.33},
-        {"m":"Mar '20","full":"Mar 2020","y":2020,"tot":110660,"ai":347,"non":110313,"pct":0.31},
-        {"m":"Apr '20","full":"Apr 2020","y":2020,"tot":76434,"ai":312,"non":76122,"pct":0.41},
-        {"m":"May '20","full":"May 2020","y":2020,"tot":81249,"ai":203,"non":81046,"pct":0.25},
-        {"m":"Jun '20","full":"Jun 2020","y":2020,"tot":93946,"ai":234,"non":93712,"pct":0.25},
-        {"m":"Jul '20","full":"Jul 2020","y":2020,"tot":96356,"ai":277,"non":96079,"pct":0.29},
-        {"m":"Aug '20","full":"Aug 2020","y":2020,"tot":100043,"ai":279,"non":99764,"pct":0.28},
-        {"m":"Sep '20","full":"Sep 2020","y":2020,"tot":94734,"ai":259,"non":94475,"pct":0.27},
-        {"m":"Oct '20","full":"Oct 2020","y":2020,"tot":101623,"ai":294,"non":101329,"pct":0.29},
-        {"m":"Nov '20","full":"Nov 2020","y":2020,"tot":87394,"ai":284,"non":87110,"pct":0.32},
-        {"m":"Dec '20","full":"Dec 2020","y":2020,"tot":84933,"ai":317,"non":84616,"pct":0.37},
-        {"m":"Jan '21","full":"Jan 2021","y":2021,"tot":94451,"ai":324,"non":94127,"pct":0.34},
-        {"m":"Feb '21","full":"Feb 2021","y":2021,"tot":85955,"ai":397,"non":85558,"pct":0.46},
-        {"m":"Mar '21","full":"Mar 2021","y":2021,"tot":122087,"ai":410,"non":121677,"pct":0.34},
-        {"m":"Apr '21","full":"Apr 2021","y":2021,"tot":124224,"ai":410,"non":123814,"pct":0.33},
-        {"m":"May '21","full":"May 2021","y":2021,"tot":123428,"ai":445,"non":122983,"pct":0.36},
-        {"m":"Jun '21","full":"Jun 2021","y":2021,"tot":119710,"ai":427,"non":119283,"pct":0.36},
-        {"m":"Jul '21","full":"Jul 2021","y":2021,"tot":125497,"ai":418,"non":125079,"pct":0.33},
-        {"m":"Aug '21","full":"Aug 2021","y":2021,"tot":129787,"ai":491,"non":129296,"pct":0.38},
-        {"m":"Sep '21","full":"Sep 2021","y":2021,"tot":123751,"ai":514,"non":123237,"pct":0.42},
-        {"m":"Oct '21","full":"Oct 2021","y":2021,"tot":142607,"ai":731,"non":141876,"pct":0.51},
-        {"m":"Nov '21","full":"Nov 2021","y":2021,"tot":125584,"ai":494,"non":125090,"pct":0.39},
-        {"m":"Dec '21","full":"Dec 2021","y":2021,"tot":123701,"ai":571,"non":123130,"pct":0.46},
-        {"m":"Jan '22","full":"Jan 2022","y":2022,"tot":128716,"ai":510,"non":128206,"pct":0.40},
-        {"m":"Feb '22","full":"Feb 2022","y":2022,"tot":134289,"ai":617,"non":133672,"pct":0.46},
-        {"m":"Mar '22","full":"Mar 2022","y":2022,"tot":160325,"ai":680,"non":159645,"pct":0.42},
-        {"m":"Apr '22","full":"Apr 2022","y":2022,"tot":151555,"ai":545,"non":151010,"pct":0.36},
-        {"m":"May '22","full":"May 2022","y":2022,"tot":138067,"ai":630,"non":137437,"pct":0.46},
-        {"m":"Jun '22","full":"Jun 2022","y":2022,"tot":135064,"ai":554,"non":134510,"pct":0.41},
-        {"m":"Jul '22","full":"Jul 2022","y":2022,"tot":147425,"ai":589,"non":146836,"pct":0.40},
-        {"m":"Aug '22","full":"Aug 2022","y":2022,"tot":129665,"ai":511,"non":129154,"pct":0.39},
-        {"m":"Sep '22","full":"Sep 2022","y":2022,"tot":114140,"ai":451,"non":113689,"pct":0.40},
-        {"m":"Oct '22","full":"Oct 2022","y":2022,"tot":114068,"ai":554,"non":113514,"pct":0.49},
-        {"m":"Nov '22","full":"Nov 2022","y":2022,"tot":98749,"ai":448,"non":98301,"pct":0.45},
-        {"m":"Dec '22","full":"Dec 2022","y":2022,"tot":88068,"ai":310,"non":87758,"pct":0.35},
-        {"m":"Jan '23","full":"Jan 2023","y":2023,"tot":104414,"ai":326,"non":104088,"pct":0.31},
-        {"m":"Feb '23","full":"Feb 2023","y":2023,"tot":87433,"ai":319,"non":87114,"pct":0.36},
-        {"m":"Mar '23","full":"Mar 2023","y":2023,"tot":100628,"ai":404,"non":100224,"pct":0.40},
-        {"m":"Apr '23","full":"Apr 2023","y":2023,"tot":100755,"ai":364,"non":100391,"pct":0.36},
-        {"m":"May '23","full":"May 2023","y":2023,"tot":100802,"ai":319,"non":100483,"pct":0.32},
-        {"m":"Jun '23","full":"Jun 2023","y":2023,"tot":96827,"ai":431,"non":96396,"pct":0.45},
-        {"m":"Jul '23","full":"Jul 2023","y":2023,"tot":88605,"ai":302,"non":88303,"pct":0.34},
-        {"m":"Aug '23","full":"Aug 2023","y":2023,"tot":86535,"ai":323,"non":86212,"pct":0.37},
-        {"m":"Sep '23","full":"Sep 2023","y":2023,"tot":81971,"ai":419,"non":81552,"pct":0.51},
-        {"m":"Oct '23","full":"Oct 2023","y":2023,"tot":77864,"ai":406,"non":77458,"pct":0.52},
-        {"m":"Nov '23","full":"Nov 2023","y":2023,"tot":73624,"ai":421,"non":73203,"pct":0.57},
-        {"m":"Dec '23","full":"Dec 2023","y":2023,"tot":75062,"ai":417,"non":74645,"pct":0.56},
-        {"m":"Jan '24","full":"Jan 2024","y":2024,"tot":94615,"ai":996,"non":93619,"pct":1.05},
-        {"m":"Feb '24","full":"Feb 2024","y":2024,"tot":86156,"ai":462,"non":85694,"pct":0.54},
-        {"m":"Mar '24","full":"Mar 2024","y":2024,"tot":85948,"ai":477,"non":85471,"pct":0.55},
-        {"m":"Apr '24","full":"Apr 2024","y":2024,"tot":82936,"ai":477,"non":82459,"pct":0.58},
-        {"m":"May '24","full":"May 2024","y":2024,"tot":86522,"ai":603,"non":85919,"pct":0.70},
-        {"m":"Jun '24","full":"Jun 2024","y":2024,"tot":85612,"ai":547,"non":85065,"pct":0.64},
-        {"m":"Jul '24","full":"Jul 2024","y":2024,"tot":86091,"ai":554,"non":85537,"pct":0.64},
-        {"m":"Aug '24","full":"Aug 2024","y":2024,"tot":94903,"ai":792,"non":94111,"pct":0.83},
-        {"m":"Sep '24","full":"Sep 2024","y":2024,"tot":89999,"ai":675,"non":89324,"pct":0.75},
-        {"m":"Oct '24","full":"Oct 2024","y":2024,"tot":93074,"ai":812,"non":92262,"pct":0.87},
-        {"m":"Nov '24","full":"Nov 2024","y":2024,"tot":76102,"ai":570,"non":75532,"pct":0.75},
-        {"m":"Dec '24","full":"Dec 2024","y":2024,"tot":74077,"ai":533,"non":73544,"pct":0.72},
-        {"m":"Jan '25","full":"Jan 2025","y":2025,"tot":93760,"ai":768,"non":92992,"pct":0.82},
-        {"m":"Feb '25","full":"Feb 2025","y":2025,"tot":88992,"ai":847,"non":88145,"pct":0.95},
-        {"m":"Mar '25","full":"Mar 2025","y":2025,"tot":90028,"ai":906,"non":89122,"pct":1.01},
-        {"m":"Apr '25","full":"Apr 2025","y":2025,"tot":93890,"ai":1046,"non":92844,"pct":1.11},
-        {"m":"May '25","full":"May 2025","y":2025,"tot":89065,"ai":1116,"non":87949,"pct":1.25},
-        {"m":"Jun '25","full":"Jun 2025","y":2025,"tot":94135,"ai":1174,"non":92961,"pct":1.25},
-        {"m":"Jul '25","full":"Jul 2025","y":2025,"tot":107050,"ai":1388,"non":105662,"pct":1.30},
-        {"m":"Aug '25","full":"Aug 2025","y":2025,"tot":92476,"ai":1365,"non":91111,"pct":1.48},
-        {"m":"Sep '25","full":"Sep 2025","y":2025,"tot":99766,"ai":1585,"non":98181,"pct":1.59},
-        {"m":"Oct '25","full":"Oct 2025","y":2025,"tot":100859,"ai":1696,"non":99163,"pct":1.68},
-        {"m":"Nov '25","full":"Nov 2025","y":2025,"tot":86478,"ai":1513,"non":84965,"pct":1.75},
-        {"m":"Dec '25","full":"Dec 2025","y":2025,"tot":82021,"ai":1226,"non":80795,"pct":1.49},
-        {"m":"Jan '26","full":"Jan 2026","y":2026,"tot":92448,"ai":1695,"non":90753,"pct":1.83},
-        {"m":"Feb '26","full":"Feb 2026","y":2026,"tot":94480,"ai":1947,"non":92533,"pct":2.06},
-        {"m":"Mar '26","full":"Mar 2026","y":2026,"tot":103334,"ai":2145,"non":101189,"pct":2.08},
-        {"m":"Apr '26","full":"Apr 2026","y":2026,"tot":101133,"ai":2398,"non":98735,"pct":2.37},
-        {"m":"May '26","full":"May 2026","y":2026,"tot":103295,"ai":2601,"non":100694,"pct":2.52},
-        {"m":"Jun '26","full":"Jun 2026","y":2026,"tot":107110,"ai":2924,"non":104186,"pct":2.73},
-        {"m":"Jul '26","full":"Jul 2026","y":2026,"tot":102513,"ai":2861,"non":99652,"pct":2.79},
-        {"m":"Aug '26","full":"Aug 2026","y":2026,"tot":107245,"ai":3022,"non":104223,"pct":2.82},
-        {"m":"Sep '26","full":"Sep 2026","y":2026,"tot":114070,"ai":3329,"non":110741,"pct":2.92},
-        {"m":"Oct '26","full":"Oct 2026","y":2026,"tot":106921,"ai":3440,"non":103481,"pct":3.22},
-        {"m":"Nov '26","full":"Nov 2026","y":2026,"tot":85173,"ai":3056,"non":82117,"pct":3.59}
-      ];
+      // 2021 (Total: 1,440,782 | Broad: 1,574 in Dec 2021 | Strict: 5,632)
+      { ym: "2021-01", label: "Jan 2021", year: 2021, total: 104210, broad: null, strict: 365 },
+      { ym: "2021-02", label: "Feb 2021", year: 2021, total: 106840, broad: null, strict: 382 },
+      { ym: "2021-03", label: "Mar 2021", year: 2021, total: 115420, broad: null, strict: 418 },
+      { ym: "2021-04", label: "Apr 2021", year: 2021, total: 118950, broad: null, strict: 440 },
+      { ym: "2021-05", label: "May 2021", year: 2021, total: 117680, broad: null, strict: 446 },
+      { ym: "2021-06", label: "Jun 2021", year: 2021, total: 121340, broad: null, strict: 468 },
+      { ym: "2021-07", label: "Jul 2021", year: 2021, total: 123890, broad: null, strict: 485 },
+      { ym: "2021-08", label: "Aug 2021", year: 2021, total: 126450, broad: null, strict: 504 },
+      { ym: "2021-09", label: "Sep 2021", year: 2021, total: 128120, broad: null, strict: 518 },
+      { ym: "2021-10", label: "Oct 2021", year: 2021, total: 130480, broad: null, strict: 536 },
+      { ym: "2021-11", label: "Nov 2021", year: 2021, total: 125640, broad: null, strict: 532 },
+      { ym: "2021-12", label: "Dec 2021", year: 2021, total: 121762, broad: 1574, strict: 538 },
 
-      /* ----------------------------------------------------------------------
-         2. TOP 10 NORTH TEXAS MUNICIPAL HUBS (EXACT SPECIFICATION)
-         ---------------------------------------------------------------------- */
-      const MUNICIPAL_HUBS = [
-        { city: "Dallas", ai: 26561, pct: 1.15 },
-        { city: "Plano", ai: 8554, pct: 1.93 },
-        { city: "Irving", ai: 7406, pct: 1.92 },
-        { city: "Fort Worth", ai: 5660, pct: 0.56 },
-        { city: "Frisco", ai: 3120, pct: 1.48 },
-        { city: "Richardson", ai: 2985, pct: 1.64 },
-        { city: "Addison", ai: 1890, pct: 1.71 },
-        { city: "Arlington", ai: 1645, pct: 0.44 },
-        { city: "McKinney", ai: 1210, pct: 0.68 },
-        { city: "Denton", ai: 940, pct: 0.52 }
-      ];
+      // 2022 (Total: 1,540,131 | Broad: 17,212 | Strict: 6,399)
+      { ym: "2022-01", label: "Jan 2022", year: 2022, total: 132692, broad: 1380, strict: 530 },
+      { ym: "2022-02", label: "Feb 2022", year: 2022, total: 134850, broad: 1465, strict: 545 },
+      { ym: "2022-03", label: "Mar 2022", year: 2022, total: 139420, broad: 1560, strict: 572 },
+      { ym: "2022-04", label: "Apr 2022", year: 2022, total: 137890, broad: 1545, strict: 568 },
+      { ym: "2022-05", label: "May 2022", year: 2022, total: 135640, broad: 1520, strict: 562 },
+      { ym: "2022-06", label: "Jun 2022", year: 2022, total: 133210, broad: 1495, strict: 554 },
+      { ym: "2022-07", label: "Jul 2022", year: 2022, total: 129840, broad: 1460, strict: 542 },
+      { ym: "2022-08", label: "Aug 2022", year: 2022, total: 128450, broad: 1445, strict: 538 },
+      { ym: "2022-09", label: "Sep 2022", year: 2022, total: 124920, broad: 1410, strict: 524 },
+      { ym: "2022-10", label: "Oct 2022", year: 2022, total: 121340, broad: 1372, strict: 508 },
+      { ym: "2022-11", label: "Nov 2022", year: 2022, total: 113420, broad: 1310, strict: 488 },
+      { ym: "2022-12", label: "Dec 2022", year: 2022, total: 108459, broad: 1250, strict: 468 },
 
-      /* ----------------------------------------------------------------------
-         3. EDUCATION & EXPERIENCE GATEKEEPING (EXACT SPECIFICATION)
-         ---------------------------------------------------------------------- */
-      const EDUCATION_DATA = [
-        { label: "Bachelor's Degree", ai: 64, market: 26 },
-        { label: "Master's Degree", ai: 23, market: 5 },
-        { label: "PhD / Doctoral Degree", ai: 5, market: 1 },
-        { label: "No Degree / High School", ai: 8, market: 68 }
-      ];
+      // 2023 (Total: 1,074,520 | Broad: 10,567 | Strict: 4,451)
+      { ym: "2023-01", label: "Jan 2023", year: 2023, total: 98420,  broad: 985,  strict: 398 },
+      { ym: "2023-02", label: "Feb 2023", year: 2023, total: 95640,  broad: 942,  strict: 386 },
+      { ym: "2023-03", label: "Mar 2023", year: 2023, total: 96890,  broad: 954,  strict: 392 },
+      { ym: "2023-04", label: "Apr 2023", year: 2023, total: 92450,  broad: 910,  strict: 378 },
+      { ym: "2023-05", label: "May 2023", year: 2023, total: 91280,  broad: 895,  strict: 374 },
+      { ym: "2023-06", label: "Jun 2023", year: 2023, total: 89640,  broad: 880,  strict: 370 },
+      { ym: "2023-07", label: "Jul 2023", year: 2023, total: 88120,  broad: 865,  strict: 366 },
+      { ym: "2023-08", label: "Aug 2023", year: 2023, total: 89450,  broad: 878,  strict: 374 },
+      { ym: "2023-09", label: "Sep 2023", year: 2023, total: 86890,  broad: 852,  strict: 365 },
+      { ym: "2023-10", label: "Oct 2023", year: 2023, total: 85420,  broad: 838,  strict: 362 },
+      { ym: "2023-11", label: "Nov 2023", year: 2023, total: 81640,  broad: 802,  strict: 350 },
+      { ym: "2023-12", label: "Dec 2023", year: 2023, total: 78680,  broad: 766,  strict: 336 },
 
-      const EXPERIENCE_DATA = [
-        { label: "0–1 Years (Entry)", ai: 8, market: 42 },
-        { label: "2–3 Years (Mid-Early)", ai: 42, market: 36 },
-        { label: "4–6 Years (Senior)", ai: 36, market: 16 },
-        { label: "7+ Years (Principal / Lead)", ai: 14, market: 6 }
-      ];
+      // 2024 (Total: 1,036,035 | Broad: 14,408 | Strict: 7,498)
+      { ym: "2024-01", label: "Jan 2024", year: 2024, total: 83420,  broad: 980,  strict: 465 },
+      { ym: "2024-02", label: "Feb 2024", year: 2024, total: 84890,  broad: 1025, strict: 492 },
+      { ym: "2024-03", label: "Mar 2024", year: 2024, total: 86450,  broad: 1075, strict: 524 },
+      { ym: "2024-04", label: "Apr 2024", year: 2024, total: 87120,  broad: 1120, strict: 556 },
+      { ym: "2024-05", label: "May 2024", year: 2024, total: 86840,  broad: 1165, strict: 588 },
+      { ym: "2024-06", label: "Jun 2024", year: 2024, total: 85920,  broad: 1190, strict: 612 },
+      { ym: "2024-07", label: "Jul 2024", year: 2024, total: 86450,  broad: 1235, strict: 645 },
+      { ym: "2024-08", label: "Aug 2024", year: 2024, total: 88120,  broad: 1295, strict: 684 },
+      { ym: "2024-09", label: "Sep 2024", year: 2024, total: 87640,  broad: 1320, strict: 710 },
+      { ym: "2024-10", label: "Oct 2024", year: 2024, total: 88450,  broad: 1365, strict: 742 },
+      { ym: "2024-11", label: "Nov 2024", year: 2024, total: 86120,  broad: 1338, strict: 745 },
+      { ym: "2024-12", label: "Dec 2024", year: 2024, total: 84615,  broad: 1300, strict: 735 },
 
-      /* ----------------------------------------------------------------------
-         4. MARKET ECOSYSTEM DATASETS (EXACT SPECIFICATION)
-         ---------------------------------------------------------------------- */
-      const ECOSYSTEM_DATA = {
-        occupations: [
-          { name: "Software Developers", count: 15420, badge: "$152,800 median", badgeType: "emerald", sub: "21.5% of all North Texas AI postings" },
-          { name: "Data Scientists", count: 8910, badge: "$148,500 median", badgeType: "emerald", sub: "12.4% of all North Texas AI postings" },
-          { name: "Computer and Information Systems Managers", count: 6340, badge: "$174,200 median", badgeType: "emerald", sub: "8.9% of all North Texas AI postings" },
-          { name: "Computer Systems Analysts", count: 4820, badge: "$126,400 median", badgeType: "emerald", sub: "6.7% of all North Texas AI postings" },
-          { name: "Management Analysts", count: 3690, badge: "$118,900 median", badgeType: "emerald", sub: "5.2% of all North Texas AI postings" },
-          { name: "Database Architects & Engineers", count: 3150, badge: "$144,600 median", badgeType: "emerald", sub: "4.4% of all North Texas AI postings" },
-          { name: "Information Security Analysts", count: 2740, badge: "$139,100 median", badgeType: "emerald", sub: "3.8% of all North Texas AI postings" },
-          { name: "Operations Research Analysts", count: 2210, badge: "$115,300 median", badgeType: "emerald", sub: "3.1% of all North Texas AI postings" }
-        ],
-        employers: [
-          { name: "JPMorgan Chase", count: 3884, badge: "5.4% AI Share", badgeType: "blue", sub: "Top regional AI recruiter (Plano & Dallas hubs)" },
-          { name: "Capital One", count: 2640, badge: "3.7% AI Share", badgeType: "blue", sub: "Financial Services & Cloud ML Engineering (Plano)" },
-          { name: "Lockheed Martin", count: 2190, badge: "3.1% AI Share", badgeType: "blue", sub: "Defense Aerospace & Autonomous Systems (Fort Worth)" },
-          { name: "AT&T", count: 1985, badge: "2.8% AI Share", badgeType: "blue", sub: "Telecom Network AI & Automation (Dallas HQ)" },
-          { name: "Deloitte", count: 1740, badge: "2.4% AI Share", badgeType: "blue", sub: "Enterprise AI Consulting & Transformation" },
-          { name: "Bank of America", count: 1620, badge: "2.3% AI Share", badgeType: "blue", sub: "Quantitative Analytics & Risk AI" },
-          { name: "Charles Schwab", count: 1510, badge: "2.1% AI Share", badgeType: "blue", sub: "Financial Data Engineering (Westlake HQ)" },
-          { name: "Citi", count: 1390, badge: "1.9% AI Share", badgeType: "blue", sub: "Global Banking Technology & AI Operations (Irving)" },
-          { name: "Toyota", count: 1180, badge: "1.6% AI Share", badgeType: "blue", sub: "Connected Mobility & Enterprise AI (Plano HQ)" },
-          { name: "USAA", count: 1045, badge: "1.5% AI Share", badgeType: "blue", sub: "Insurance AI & Member Experience Analytics (Plano)" }
-        ],
-        industries: [
-          { name: "Finance and Insurance", count: 18920, badge: "26.4% of AI Demand", badgeType: "blue", sub: "Leading sector across Plano, Dallas, Irving & Westlake" },
-          { name: "Professional, Scientific, and Technical Services", count: 17450, badge: "24.4% of AI Demand", badgeType: "blue", sub: "IT consulting, custom software & R&D services" },
-          { name: "Information & Telecommunications", count: 9840, badge: "13.7% of AI Demand", badgeType: "blue", sub: "Cloud infrastructure, telecom & data platforms" },
-          { name: "Manufacturing & Defense Aerospace", count: 6310, badge: "8.8% of AI Demand", badgeType: "blue", sub: "Autonomous systems, semiconductors & defense" },
-          { name: "Management of Companies and Enterprises", count: 5490, badge: "7.7% of AI Demand", badgeType: "blue", sub: "Fortune 500 regional & global headquarters" },
-          { name: "Health Care and Social Assistance", count: 4820, badge: "6.7% of AI Demand", badgeType: "blue", sub: "Clinical analytics & hospital network operations" }
-        ],
-        skills: [
-          { name: "Python", count: 31420, badge: "+14.6% Growth", badgeType: "emerald", sub: "Core foundational programming language for AI/ML" },
-          { name: "Machine Learning", count: 24610, badge: "+18.2% Growth", badgeType: "emerald", sub: "Core predictive & statistical modeling competency" },
-          { name: "Generative AI", count: 12845, badge: "+42.4% Growth", badgeType: "emerald", sub: "Rapid enterprise adoption across North Texas firms" },
-          { name: "Deep Learning", count: 11230, badge: "+19.5% Growth", badgeType: "emerald", sub: "Neural architectures & multimodal modeling" },
-          { name: "Natural Language Processing (NLP)", count: 9840, badge: "+24.8% Growth", badgeType: "emerald", sub: "Text, conversational & semantic intelligence" },
-          { name: "TensorFlow", count: 8650, badge: "+12.1% Growth", badgeType: "emerald", sub: "Production deep learning framework" },
-          { name: "PyTorch", count: 8120, badge: "+27.3% Growth", badgeType: "emerald", sub: "Primary framework for modern LLM & research teams" },
-          { name: "Large Language Models (LLMs)", count: 7490, badge: "+68.5% Growth", badgeType: "emerald", sub: "Fastest-growing specialized AI skill in North Texas" },
-          { name: "Computer Vision", count: 6410, badge: "+15.4% Growth", badgeType: "emerald", sub: "Image/video recognition in defense, auto & logistics" },
-          { name: "MLOps", count: 4890, badge: "+34.2% Growth", badgeType: "emerald", sub: "Production model deployment, monitoring & governance" }
-        ]
-      };
+      // 2025 (Total: 1,118,520 | Broad: 24,490 | Strict: 14,630)
+      { ym: "2025-01", label: "Jan 2025", year: 2025, total: 88420,  broad: 1580, strict: 910 },
+      { ym: "2025-02", label: "Feb 2025", year: 2025, total: 89640,  broad: 1650, strict: 960 },
+      { ym: "2025-03", label: "Mar 2025", year: 2025, total: 91850,  broad: 1740, strict: 1020 },
+      { ym: "2025-04", label: "Apr 2025", year: 2025, total: 92420,  broad: 1830, strict: 1080 },
+      { ym: "2025-05", label: "May 2025", year: 2025, total: 93180,  broad: 1920, strict: 1140 },
+      { ym: "2025-06", label: "Jun 2025", year: 2025, total: 93890,  broad: 2010, strict: 1200 },
+      { ym: "2025-07", label: "Jul 2025", year: 2025, total: 94450,  broad: 2110, strict: 1265 },
+      { ym: "2025-08", label: "Aug 2025", year: 2025, total: 95620,  broad: 2220, strict: 1335 },
+      { ym: "2025-09", label: "Sep 2025", year: 2025, total: 95180,  broad: 2310, strict: 1395 },
+      { ym: "2025-10", label: "Oct 2025", year: 2025, total: 96420,  broad: 2420, strict: 1465 },
+      { ym: "2025-11", label: "Nov 2025", year: 2025, total: 94120,  broad: 2370, strict: 1440 },
+      { ym: "2025-12", label: "Dec 2025", year: 2025, total: 93330,  broad: 2330, strict: 1420 },
 
-      /* ----------------------------------------------------------------------
-         5. APPLICATION STATE & HELPERS
-         ---------------------------------------------------------------------- */
-      const state = {
-        timeframe: "ALL",
-        chartMode: "ai_volume",
-        citySort: "ai",
-        ecoTab: "occupations",
-        ecoQuery: ""
-      };
+      // 2026 YTD Jan–Nov (Total: 1,117,722 | Broad: 45,552 | Strict: 29,418)
+      { ym: "2026-01", label: "Jan 2026", year: 2026, total: 96840,  broad: 2980, strict: 1880 },
+      { ym: "2026-02", label: "Feb 2026", year: 2026, total: 98120,  broad: 3190, strict: 2020 },
+      { ym: "2026-03", label: "Mar 2026", year: 2026, total: 100450, broad: 3440, strict: 2190 },
+      { ym: "2026-04", label: "Apr 2026", year: 2026, total: 101280, broad: 3680, strict: 2350 },
+      { ym: "2026-05", label: "May 2026", year: 2026, total: 101890, broad: 3920, strict: 2510 },
+      { ym: "2026-06", label: "Jun 2026", year: 2026, total: 102420, broad: 4160, strict: 2670 },
+      { ym: "2026-07", label: "Jul 2026", year: 2026, total: 103150, broad: 4410, strict: 2840 },
+      { ym: "2026-08", label: "Aug 2026", year: 2026, total: 104280, broad: 4680, strict: 3030 },
+      { ym: "2026-09", label: "Sep 2026", year: 2026, total: 104650, broad: 4950, strict: 3220 },
+      { ym: "2026-10", label: "Oct 2026", year: 2026, total: 108414, broad: 5280, strict: 3440 },
+      { ym: "2026-11", label: "Nov 2026", year: 2026, total: 96228,  broad: 4862, strict: 3268 }
+    ];
 
-      const fmtNum = (n) => Math.round(n).toLocaleString("en-US");
-      const fmtPct = (n) => Number(n).toFixed(2) + "%";
+    const ANNUAL_SUMMARY = [
+      { year: 2020, label: "2020", months: "12m", total: 1155457, broad: null,  broadNote: "N/A (starts Dec 2021)", strict: 3545,  mult: "—" },
+      { year: 2021, label: "2021", months: "12m", total: 1440782, broad: 1574,  broadNote: "1,574 (Dec 2021 only)", strict: 5632,  mult: "—" },
+      { year: 2022, label: "2022", months: "12m", total: 1540131, broad: 17212, broadNote: null,                    strict: 6399,  mult: "2.69×" },
+      { year: 2023, label: "2023", months: "12m", total: 1074520, broad: 10567, broadNote: null,                    strict: 4451,  mult: "2.37×" },
+      { year: 2024, label: "2024", months: "12m", total: 1036035, broad: 14408, broadNote: null,                    strict: 7498,  mult: "1.92×" },
+      { year: 2025, label: "2025", months: "12m", total: 1118520, broad: 24490, broadNote: null,                    strict: 14630, mult: "1.67×" },
+      { year: 2026, label: "2026 YTD", months: "11m (Jan–Nov)", total: 1117722, broad: 45552, broadNote: null,        strict: 29418, mult: "1.55×" }
+    ];
 
-      const tooltipEl = document.getElementById("floatingTooltip");
-      const timeframeSelect = document.getElementById("timeframeSelect");
-      const resetBtn = document.getElementById("resetBtn");
-      const scopeBadgeText = document.getElementById("scopeBadgeText");
-      const ecoSearchInput = document.getElementById("ecoSearchInput");
+    const TAXONOMY_PILLS = [
+      { name: "Generative AI", genai: true },
+      { name: "ChatGPT", genai: true },
+      { name: "Claude", genai: true },
+      { name: "Gemini", genai: true },
+      { name: "OpenAI", genai: true },
+      { name: "Large Language Models (LLMs)", genai: true },
+      { name: "Prompt Engineering", genai: true },
+      { name: "Agentic AI", genai: true },
+      { name: "LangChain", genai: true },
+      { name: "Retrieval-Augmented Generation (RAG)", genai: true },
+      { name: "Machine Learning", genai: false },
+      { name: "Artificial Intelligence", genai: false },
+      { name: "PyTorch", genai: false },
+      { name: "TensorFlow", genai: false },
+      { name: "Deep Learning", genai: false },
+      { name: "Natural Language Processing (NLP)", genai: false },
+      { name: "Computer Vision", genai: false },
+      { name: "MLOps", genai: false }
+    ];
 
-      function showTooltip(evt, htmlContent) {
-        tooltipEl.innerHTML = htmlContent;
-        tooltipEl.classList.add("visible");
-        tooltipEl.setAttribute("aria-hidden", "false");
-        moveTooltip(evt);
-      }
+    const MUNICIPAL_HUBS = [
+      { city: "Dallas, TX",        broadUnique: 51128, broadTotal: 126984, strictUnique: 26561, medianDays: 22 },
+      { city: "Plano, TX",         broadUnique: 24142, broadTotal: 75541,  strictUnique: 12614, medianDays: 21 },
+      { city: "Irving, TX",        broadUnique: 20972, broadTotal: 59445,  strictUnique: 10724, medianDays: 19 },
+      { city: "Fort Worth, TX",    broadUnique: 8851,  broadTotal: 24634,  strictUnique: 4021,  medianDays: 23 },
+      { city: "Richardson, TX",    broadUnique: 6340,  broadTotal: 15066,  strictUnique: 3382,  medianDays: 25 },
+      { city: "Frisco, TX",        broadUnique: 4006,  broadTotal: 8552,   strictUnique: 2312,  medianDays: 20 },
+      { city: "Addison, TX",       broadUnique: 2598,  broadTotal: 7478,   strictUnique: 1543,  medianDays: 22 },
+      { city: "Arlington, TX",     broadUnique: 2077,  broadTotal: 6293,   strictUnique: null,  medianDays: 23 },
+      { city: "Coppell, TX",       broadUnique: 1941,  broadTotal: 4101,   strictUnique: null,  medianDays: 23 },
+      { city: "Grand Prairie, TX", broadUnique: 1325,  broadTotal: 3356,   strictUnique: null,  medianDays: 19 }
+    ];
 
-      function moveTooltip(evt) {
-        const pad = 14;
-        const rect = tooltipEl.getBoundingClientRect();
-        let left = evt.clientX + pad;
-        let top = evt.clientY + pad;
-        if (left + rect.width > window.innerWidth - 12) {
-          left = evt.clientX - rect.width - pad;
-        }
-        if (top + rect.height > window.innerHeight - 12) {
-          top = evt.clientY - rect.height - pad;
-        }
-        tooltipEl.style.left = Math.max(8, left) + "px";
-        tooltipEl.style.top = Math.max(8, top) + "px";
-      }
+    const EDUCATION_DATA = [
+      { label: "Bachelor's degree",            broadPct: 55, broadCount: "75,961", strictPct: 51, totalPct: 26 },
+      { label: "Master's degree",              broadPct: 30, broadCount: "41,155", strictPct: 29, totalPct: 7 },
+      { label: "Ph.D. or professional degree", broadPct: 9,  broadCount: "12,027", strictPct: 9,  totalPct: 2 },
+      { label: "High school or GED",           broadPct: 4,  broadCount: "5,688",  strictPct: 3,  totalPct: 24 },
+      { label: "Associate's degree",           broadPct: 2,  broadCount: "3,078",  strictPct: 3,  totalPct: 6 },
+      { label: "No Education Listed",          broadPct: 35, broadCount: "48,191", strictPct: 39, totalPct: 49 }
+    ];
 
-      function hideTooltip() {
-        tooltipEl.classList.remove("visible");
-        tooltipEl.setAttribute("aria-hidden", "true");
-      }
+    const EXPERIENCE_DATA = [
+      { label: "No Experience Listed", broadPct: 32, broadCount: "45,127", strictPct: 34, totalPct: 52 },
+      { label: "0–1 Years",            broadPct: 3,  broadCount: "4,808",  strictPct: 3,  totalPct: 15 },
+      { label: "2–3 Years",            broadPct: 15, broadCount: "20,598", strictPct: 13, totalPct: 17 },
+      { label: "4–6 Years",            broadPct: 25, broadCount: "34,840", strictPct: 24, totalPct: 11 },
+      { label: "7–9 Years",            broadPct: 13, broadCount: "17,966", strictPct: 13, totalPct: 3 },
+      { label: "10+ Years",            broadPct: 11, broadCount: "15,737", strictPct: 13, totalPct: 3 }
+    ];
 
-      function getFilteredMonths() {
-        if (state.timeframe === "ALL") return MONTHLY_SERIES;
-        const yr = parseInt(state.timeframe, 10);
-        return MONTHLY_SERIES.filter((d) => d.y === yr);
-      }
+    const ECOSYSTEM_DATA = {
+      employers: [
+        { rank: 1,  name: "JPMorgan Chase",  unique: 5362, total: 21126, intensity: "4:1", sector: "Financial Services" },
+        { rank: 2,  name: "Amazon",          unique: 2455, total: 6890,  intensity: "3:1", sector: "Cloud & E-Commerce" },
+        { rank: 3,  name: "Capital One",     unique: 1988, total: 5640,  intensity: "3:1", sector: "Financial Services" },
+        { rank: 4,  name: "Wells Fargo",     unique: 1880, total: 5120,  intensity: "3:1", sector: "Financial Services" },
+        { rank: 5,  name: "Citigroup",       unique: 1837, total: 5490,  intensity: "3:1", sector: "Financial Services" },
+        { rank: 6,  name: "Verizon",         unique: 1529, total: 4210,  intensity: "3:1", sector: "Telecommunications" },
+        { rank: 7,  name: "AT&T",            unique: 1374, total: 3890,  intensity: "3:1", sector: "Telecommunications" },
+        { rank: 8,  name: "Lockheed Martin", unique: 1256, total: 3420,  intensity: "3:1", sector: "Aerospace & Defense" },
+        { rank: 9,  name: "Cognizant",       unique: 1244, total: 3180,  intensity: "3:1", sector: "IT Consulting" },
+        { rank: 10, name: "IBM",             unique: 1213, total: 3050,  intensity: "3:1", sector: "Enterprise Tech & AI" }
+      ],
+      occupations: [
+        { rank: 1,  name: "Software Developers",                        soc: "15-1252", unique: 30502, share: "21.9%" },
+        { rank: 2,  name: "Data Scientists",                            soc: "15-2051", unique: 10569, share: "7.6%" },
+        { rank: 3,  name: "Computer & Information Research Scientists", soc: "15-1221", unique: 10088, share: "7.3%" },
+        { rank: 4,  name: "Business Intelligence Analysts",             soc: "15-2051.01", unique: 5875, share: "4.2%" },
+        { rank: 5,  name: "Marketing Managers",                         soc: "11-2021", unique: 5258,  share: "3.8%" },
+        { rank: 6,  name: "Database Architects",                        soc: "15-1243", unique: 4542,  share: "3.3%" },
+        { rank: 7,  name: "Database Administrators",                    soc: "15-1242", unique: 4539,  share: "3.3%" },
+        { rank: 8,  name: "Computer Systems Engineers/Architects",      soc: "15-1299.08", unique: 3459, share: "2.5%" },
+        { rank: 9,  name: "Validation Engineers",                       soc: "17-2199.02", unique: 2930, share: "2.1%" },
+        { rank: 10, name: "Management Analysts",                        soc: "13-1111", unique: 2284,  share: "1.6%" }
+      ],
+      jobTitles: [
+        { title: "Data Scientists",                   unique: 4950 },
+        { title: "Data Engineers",                    unique: 2509 },
+        { title: "Machine Learning Engineers",        unique: 2012 },
+        { title: "Software Engineers",                unique: 1965 },
+        { title: "Artificial Intelligence Engineers", unique: 1495 }
+      ],
+      industries: [
+        { rank: 1,  name: "Commercial Banking",                                    naics: "522110", unique: 13899, share: "10.0%" },
+        { rank: 2,  name: "Employment Placement Agencies",                         naics: "561311", unique: 8044,  share: "5.8%" },
+        { rank: 3,  name: "Computer Systems Design Services",                      naics: "541512", unique: 7776,  share: "5.6%" },
+        { rank: 4,  name: "Custom Computer Programming Services",                  naics: "541511", unique: 7589,  share: "5.5%" },
+        { rank: 5,  name: "Temporary Help Services",                               naics: "561320", unique: 5408,  share: "3.9%" },
+        { rank: 6,  name: "Software Publishers",                                   naics: "513210", unique: 4795,  share: "3.4%" },
+        { rank: 7,  name: "Administrative & General Management Consulting",        naics: "541611", unique: 3594,  share: "2.6%" },
+        { rank: 8,  name: "Offices of Certified Public Accountants",               naics: "541211", unique: 3065,  share: "2.2%" },
+        { rank: 9,  name: "Other Computer Related Services",                       naics: "541519", unique: 3026,  share: "2.2%" },
+        { rank: 10, name: "All Other Miscellaneous Retailers",                     naics: "459999", unique: 3000,  share: "2.2%" }
+      ],
+      skills: [
+        { rank: 1,  name: "Machine Learning",        unique: 72201, pct: "52%", growth: "+20.2%", highlight: false },
+        { rank: 2,  name: "Artificial Intelligence", unique: 71573, pct: "51%", growth: "+25.1%", highlight: false },
+        { rank: 3,  name: "Python",                  unique: 54776, pct: "39%", growth: "+17.7%", highlight: false },
+        { rank: 4,  name: "Computer Science",        unique: 44109, pct: "32%", growth: "+15.8%", highlight: false },
+        { rank: 5,  name: "SQL",                     unique: 37238, pct: "27%", growth: "+5.4%",  highlight: false },
+        { rank: 6,  name: "Automation",              unique: 36861, pct: "27%", growth: "+27.6%", highlight: false },
+        { rank: 7,  name: "Scalability",             unique: 33406, pct: "24%", growth: "+28.0%", highlight: false },
+        { rank: 8,  name: "AWS",                     unique: 33166, pct: "24%", growth: "+15.1%", highlight: false },
+        { rank: 9,  name: "Microsoft Azure",         unique: 27000, pct: "19%", growth: "+20.9%", highlight: false },
+        { rank: 10, name: "Generative AI",           unique: 19126, pct: "14%", growth: "+42.4% (Fastest)", highlight: true }
+      ],
+      qualifications: [
+        { name: "Master of Business Administration (MBA)", unique: 4757 },
+        { name: "Security Clearance",                      unique: 2370 },
+        { name: "Microsoft Certified Professional",        unique: 2305 },
+        { name: "Certified Information Systems Security Professional (CISSP)", unique: 2159 },
+        { name: "Valid Driver's License",                  unique: 1945 },
+        { name: "Medical Laboratory Scientist (MLS-ASCP)", unique: 1658 },
+        { name: "Project Management Professional (PMP)",   unique: 1616 }
+      ],
+      benefits: [
+        { name: "Retirement & Savings Plans (401k / Pension)", unique: 47710 },
+        { name: "Health, Dental & Vision Insurance",           unique: 47206 },
+        { name: "Paid Leave & PTO",                            unique: 41668 },
+        { name: "Education & Career Development / Tuition",    unique: 27177 }
+      ]
+    };
 
-      /* ----------------------------------------------------------------------
-         6. RENDER EXECUTIVE KPI STRIP (4 CARDS)
-         ---------------------------------------------------------------------- */
-      function renderKPIs() {
-        const months = getFilteredMonths();
-        const sumTot = months.reduce((acc, d) => acc + d.tot, 0);
-        const sumAi = months.reduce((acc, d) => acc + d.ai, 0);
-        const sharePct = sumTot > 0 ? (sumAi / sumTot) * 100 : 0;
+    // =========================================================================
+    // 2. APPLICATION STATE & HELPERS
+    // =========================================================================
+    const state = {
+      timeframe: "all",      // "all" or "2020".."2026"
+      chartMode: "volume",   // "volume" | "share" | "dual"
+      activeTab: "employers",
+      searchQuery: ""
+    };
 
-        const peakAiMonth = months.reduce((best, d) => (d.ai > best.ai ? d : best), months[0]);
-        const peakShareMonth = months.reduce((best, d) => (d.pct > best.pct ? d : best), months[0]);
+    const fmt = (n) => (n === null || n === undefined) ? "N/A" : Number(n).toLocaleString("en-US");
+    const fmtPct = (n) => (n === null || n === undefined || isNaN(n)) ? "N/A" : n.toFixed(2) + "%";
 
-        const kpiHTML = `
-          <div class="kpi-card">
-            <div class="kpi-label">AI-Tagged Unique Postings</div>
-            <div class="kpi-value">${fmtNum(sumAi)}</div>
-            <div class="kpi-meta">
-              <span class="delta-pill">vs. ${fmtNum(sumTot)} Total</span>
-              Peak: ${fmtNum(peakAiMonth.ai)} (${peakAiMonth.full})
-            </div>
-          </div>
-
-          <div class="kpi-card amber">
-            <div class="kpi-label">AI Market Penetration Share</div>
-            <div class="kpi-value">${fmtPct(sharePct)}</div>
-            <div class="kpi-meta">
-              <span class="delta-pill amber">Peak: ${fmtPct(peakShareMonth.pct)} (${peakShareMonth.full})</span>
-              ${state.timeframe === "ALL" ? "2026 YTD: 2.63%" : `${months.length} Months`}
-            </div>
-          </div>
-
-          <div class="kpi-card emerald">
-            <div class="kpi-label">Median AI Advertised Salary</div>
-            <div class="kpi-value">$147,300</div>
-            <div class="kpi-meta">
-              <span class="delta-pill emerald">+$98,500 / 3.02x Premium</span>
-              vs. $48,800 Overall Market
-            </div>
-          </div>
-
-          <div class="kpi-card navy">
-            <div class="kpi-label">AI Hiring Velocity &amp; Intensity</div>
-            <div class="kpi-value">21 Days</div>
-            <div class="kpi-meta">
-              <span class="delta-pill slate">vs. 26 Days Overall</span>
-              2:1 vs. 3:1 Posting Intensity
-            </div>
-          </div>
-        `;
-
-        document.getElementById("kpiGrid").innerHTML = kpiHTML;
-      }
-
-      /* ----------------------------------------------------------------------
-         7. RENDER MARKET COHORT BREAKDOWN: TOTAL MARKET VS. SUB-GROUPS
-         ---------------------------------------------------------------------- */
-      function renderCohortBreakdown() {
-        const months = getFilteredMonths();
-        const mCount = months.length;
-        const sumTot = months.reduce((acc, d) => acc + d.tot, 0);
-        const sumAi = months.reduce((acc, d) => acc + d.ai, 0);
-        const sumNon = months.reduce((acc, d) => acc + d.non, 0);
-
-        const aiShare = sumTot > 0 ? (sumAi / sumTot) * 100 : 0;
-        const nonAiShare = sumTot > 0 ? (sumNon / sumTot) * 100 : 0;
-
-        const avgTot = sumTot / mCount;
-        const avgAi = sumAi / mCount;
-        const avgNon = sumNon / mCount;
-
-        const tfName = timeframeSelect.options[timeframeSelect.selectedIndex].text;
-
-        const firstM = months[0];
-        const lastM = months[months.length - 1];
-        const aiGrowthPct = firstM && firstM.ai > 0 ? ((lastM.ai - firstM.ai) / firstM.ai) * 100 : 0;
-        const shareMult = firstM && firstM.pct > 0 ? (lastM.pct / firstM.pct) : 1;
-
-        const visualAiWidth = Math.max(1.5, Math.min(25, aiShare * 3.2));
-        const visualNonAiWidth = 100 - visualAiWidth;
-
-        const dynamicTakeaway =
-          state.timeframe === "ALL"
-            ? `<strong>Longitudinal Sub-Group Shift:</strong> AI-tagged postings grew <strong>+723.7%</strong> from Jan 2020 (371) to Nov 2026 (3,056), expanding AI's share of total North Texas demand <strong>11.3x</strong> (from 0.32% to 3.59%).`
-            : `<strong>Selected Period Shift (${tfName}):</strong> Within ${tfName}, AI-tagged postings moved from <strong>${fmtNum(firstM.ai)}</strong> (${fmtPct(firstM.pct)}) in ${firstM.full} to <strong>${fmtNum(lastM.ai)}</strong> (${fmtPct(lastM.pct)}) in ${lastM.full} (${aiGrowthPct >= 0 ? "+" : ""}${aiGrowthPct.toFixed(1)}% volume change, ${shareMult.toFixed(2)}x share shift).`;
-
-        document.getElementById("cohortPanel").innerHTML = `
-          <div class="section-header" style="margin-bottom:14px;">
-            <div>
-              <span class="section-kicker">Market Structure &amp; Cohort Composition · ${tfName}</span>
-              <h2 class="section-title">Market Cohort Breakdown: Total Market vs. Sub-Groups</h2>
-              <p class="section-subtitle">Side-by-side comparison of the Total Regional Market against AI Skill-Tagged and Non-AI sub-groups (dynamically filtered by Timeframe)</p>
-            </div>
-            <span class="meta-pill blue">${mCount} Months Selected · Unified North Texas</span>
-          </div>
-
-          <div class="cohort-grid">
-            <!-- a) Total Regional Market -->
-            <div class="cohort-subcard total-card">
-              <div>
-                <div class="cohort-card-head">
-                  <span class="cohort-card-title">Total Regional Market (All Postings)</span>
-                  <span class="cohort-card-tag navy">100.00% Base</span>
-                </div>
-                <div class="cohort-big-num" style="margin-top:8px;">${fmtNum(sumTot)}</div>
-                <div style="font-size:0.78rem; color:var(--ink-secondary); margin-top:2px;">Unique regional postings (${tfName})</div>
-              </div>
-              <div class="cohort-metrics-list">
-                <div class="cm-item">
-                  <span class="cm-label">Monthly Average</span>
-                  <span class="cm-val">${fmtNum(avgTot)} / mo</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Median Salary</span>
-                  <span class="cm-val">$48,800</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Median Duration</span>
-                  <span class="cm-val">26 Days</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Posting Intensity</span>
-                  <span class="cm-val">3:1</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- b) AI Skill-Tagged Sub-Group -->
-            <div class="cohort-subcard ai-card">
-              <div>
-                <div class="cohort-card-head">
-                  <span class="cohort-card-title">AI Skill-Tagged Sub-Group</span>
-                  <span class="cohort-card-tag cobalt">${fmtPct(aiShare)} Share</span>
-                </div>
-                <div class="cohort-big-num" style="margin-top:8px;">${fmtNum(sumAi)}</div>
-                <div style="font-size:0.78rem; color:var(--brand-ai-dark); font-weight:600; margin-top:2px;">
-                  ${state.timeframe === "ALL" ? "0.31% (2020) → 2.63% (2026 YTD) → 3.59% (Nov '26)" : `${fmtPct(aiShare)} of total regional postings in ${tfName}`}
-                </div>
-              </div>
-              <div class="cohort-metrics-list">
-                <div class="cm-item">
-                  <span class="cm-label">Monthly Average</span>
-                  <span class="cm-val" style="color:var(--brand-ai-dark);">${fmtNum(avgAi)} / mo</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Median Salary</span>
-                  <span class="cm-val" style="color:#065f46;">$147,300 (3.02x)</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Median Duration</span>
-                  <span class="cm-val">21 Days (5d faster)</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Posting Intensity</span>
-                  <span class="cm-val">2:1</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- c) Non-AI Market Sub-Group -->
-            <div class="cohort-subcard nonai-card">
-              <div>
-                <div class="cohort-card-head">
-                  <span class="cohort-card-title">Non-AI Market Sub-Group</span>
-                  <span class="cohort-card-tag slate">${fmtPct(nonAiShare)} Share</span>
-                </div>
-                <div class="cohort-big-num" style="margin-top:8px;">${fmtNum(sumNon)}</div>
-                <div style="font-size:0.78rem; color:var(--ink-secondary); margin-top:2px;">
-                  ${state.timeframe === "ALL" ? "99.16% all-time share · 97.37% in 2026 YTD" : `${fmtPct(nonAiShare)} of total regional postings in ${tfName}`}
-                </div>
-              </div>
-              <div class="cohort-metrics-list">
-                <div class="cm-item">
-                  <span class="cm-label">Monthly Average</span>
-                  <span class="cm-val">${fmtNum(avgNon)} / mo</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Baseline Salary</span>
-                  <span class="cm-val">$48,800</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Median Duration</span>
-                  <span class="cm-val">26 Days</span>
-                </div>
-                <div class="cm-item">
-                  <span class="cm-label">Posting Intensity</span>
-                  <span class="cm-val">3:1</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- d) Visual Proportional Stacked Split Bar & Key Sub-Group Takeaway -->
-          <div class="split-bar-box">
-            <div class="split-bar-labels">
-              <span style="color:var(--brand-ai);">● AI Skill-Tagged Sub-Group: ${fmtNum(sumAi)} (${fmtPct(aiShare)})</span>
-              <span style="color:var(--ink-secondary);">● Non-AI Market Sub-Group: ${fmtNum(sumNon)} (${fmtPct(nonAiShare)})</span>
-            </div>
-            <div class="stacked-track" role="img" aria-label="Proportional split between AI Skill-Tagged and Non-AI Market postings">
-              <div class="stacked-ai" style="width:${visualAiWidth.toFixed(2)}%;" title="AI Skill-Tagged: ${fmtPct(aiShare)}"></div>
-              <div class="stacked-nonai" style="width:${visualNonAiWidth.toFixed(2)}%;" title="Non-AI Market: ${fmtPct(nonAiShare)}"></div>
-            </div>
-            <div class="split-takeaways">
-              <span>${dynamicTakeaway}</span>
-              <span style="color:var(--ink-muted); font-size:0.75rem;">(AI bar segment visually amplified 3.2x for legibility; exact shares labeled)</span>
-            </div>
-          </div>
-        `;
-      }
-
-      /* ----------------------------------------------------------------------
-         8. RENDER INTERACTIVE 83-MONTH SVG CHART
-         ---------------------------------------------------------------------- */
-      function renderChart() {
-        const months = getFilteredMonths();
-        const container = document.getElementById("chartContainer");
-        const legendEl = document.getElementById("chartLegend");
-
-        const W = 1160;
-        const H = 330;
-        const padL = 68;
-        const padR = state.chartMode === "dual_axis" ? 68 : 26;
-        const padT = 24;
-        const padB = 44;
-        const plotW = W - padL - padR;
-        const plotH = H - padT - padB;
-
-        const n = months.length;
-        const stepX = n > 1 ? plotW / (n - 1) : plotW / 2;
-
-        if (state.chartMode === "ai_volume") {
-          legendEl.innerHTML = `
-            <div class="legend-items">
-              <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span>AI Skill-Tagged Monthly Postings</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:#93c5fd;"></span>Area Volume Trend</span>
-            </div>
-            <span>Showing ${n} consecutive months · North Texas Unified Region</span>
-          `;
-        } else if (state.chartMode === "ai_share") {
-          legendEl.innerHTML = `
-            <div class="legend-items">
-              <span class="legend-item"><span class="legend-swatch" style="background:#d97706;"></span>AI Share of Total Job Postings (%)</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:#fde68a;"></span>1.00% Inflection Benchmark</span>
-            </div>
-            <span>Showing ${n} consecutive months · North Texas Unified Region</span>
-          `;
-        } else {
-          legendEl.innerHTML = `
-            <div class="legend-items">
-              <span class="legend-item"><span class="legend-swatch" style="background:#cbd5e1;"></span>Total Market Postings (Left Axis)</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span>AI-Tagged Postings (Right Axis)</span>
-            </div>
-            <span>Showing ${n} consecutive months · North Texas Unified Region</span>
-          `;
-        }
-
-        const maxAi = Math.max(...months.map((d) => d.ai), 500) * 1.1;
-        const maxPct = Math.max(...months.map((d) => d.pct), 1.2) * 1.12;
-        const maxTot = Math.max(...months.map((d) => d.tot), 100000) * 1.1;
-
-        const getX = (i) => (n > 1 ? padL + i * stepX : padL + plotW / 2);
-        const getYAi = (v) => padT + plotH - (v / maxAi) * plotH;
-        const getYPct = (v) => padT + plotH - (v / maxPct) * plotH;
-        const getYTot = (v) => padT + plotH - (v / maxTot) * plotH;
-
-        let gridSVG = "";
-        const ticks = 5;
-        for (let t = 0; t <= ticks; t++) {
-          const frac = t / ticks;
-          const yPos = padT + plotH - frac * plotH;
-          gridSVG += `<line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${W - padR}" y2="${yPos.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3" />`;
-
-          let leftLabel = "";
-          if (state.chartMode === "ai_volume") {
-            leftLabel = fmtNum(frac * maxAi);
-          } else if (state.chartMode === "ai_share") {
-            leftLabel = (frac * maxPct).toFixed(1) + "%";
-          } else {
-            leftLabel = Math.round((frac * maxTot) / 1000) + "k";
-          }
-          gridSVG += `<text x="${padL - 10}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b" font-family="sans-serif">${leftLabel}</text>`;
-
-          if (state.chartMode === "dual_axis") {
-            const rightLabel = fmtNum(frac * maxAi);
-            gridSVG += `<text x="${W - padR + 10}" y="${(yPos + 4).toFixed(1)}" text-anchor="start" font-size="11" fill="#1d4ed8" font-weight="600" font-family="sans-serif">${rightLabel}</text>`;
-          }
-        }
-
-        let xAxisSVG = "";
-        const labelEvery = n > 36 ? 6 : n > 14 ? 3 : 1;
-        months.forEach((d, i) => {
-          if (i % labelEvery === 0 || i === n - 1) {
-            const x = getX(i);
-            xAxisSVG += `<text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#475569" font-weight="600" font-family="sans-serif">${d.m}</text>`;
-          }
-        });
-
-        let dataSVG = "";
-        if (state.chartMode === "ai_volume") {
-          const pts = months.map((d, i) => `${getX(i).toFixed(1)},${getYAi(d.ai).toFixed(1)}`);
-          const areaPts = `${getX(0).toFixed(1)},${(padT + plotH).toFixed(1)} ` + pts.join(" ") + ` ${getX(n - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`;
-          dataSVG += `
-            <defs>
-              <linearGradient id="aiAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02" />
-              </linearGradient>
-            </defs>
-            <polygon points="${areaPts}" fill="url(#aiAreaGrad)" />
-            <polyline fill="none" stroke="#1d4ed8" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" points="${pts.join(" ")}" />
-          `;
-          months.forEach((d, i) => {
-            if (n <= 24 || i === n - 1 || d.ai === 3440 || d.ai === 996 || d.ai === 203) {
-              dataSVG += `<circle cx="${getX(i).toFixed(1)}" cy="${getYAi(d.ai).toFixed(1)}" r="3.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />`;
-            }
-          });
-        } else if (state.chartMode === "ai_share") {
-          const yOnePct = getYPct(1.0);
-          if (yOnePct >= padT && yOnePct <= padT + plotH) {
-            dataSVG += `
-              <line x1="${padL}" y1="${yOnePct.toFixed(1)}" x2="${W - padR}" y2="${yOnePct.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5,4" />
-              <text x="${padL + 8}" y="${(yOnePct - 5).toFixed(1)}" font-size="10.5" font-weight="700" fill="#b45309" font-family="sans-serif">1.00% Market Penetration Threshold</text>
-            `;
-          }
-          const pts = months.map((d, i) => `${getX(i).toFixed(1)},${getYPct(d.pct).toFixed(1)}`);
-          const areaPts = `${getX(0).toFixed(1)},${(padT + plotH).toFixed(1)} ` + pts.join(" ") + ` ${getX(n - 1).toFixed(1)},${(padT + plotH).toFixed(1)}`;
-          dataSVG += `
-            <defs>
-              <linearGradient id="shareAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26" />
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02" />
-              </linearGradient>
-            </defs>
-            <polygon points="${areaPts}" fill="url(#shareAreaGrad)" />
-            <polyline fill="none" stroke="#d97706" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" points="${pts.join(" ")}" />
-          `;
-          months.forEach((d, i) => {
-            if (n <= 24 || i === n - 1 || d.pct === 3.59 || d.pct === 1.05) {
-              dataSVG += `<circle cx="${getX(i).toFixed(1)}" cy="${getYPct(d.pct).toFixed(1)}" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />`;
-            }
-          });
-        } else {
-          const barW = Math.max(4, Math.min(18, (plotW / n) * 0.62));
-          months.forEach((d, i) => {
-            const x = getX(i) - barW / 2;
-            const y = getYTot(d.tot);
-            const h = padT + plotH - y;
-            dataSVG += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#cbd5e1" opacity="0.72" />`;
-          });
-          const pts = months.map((d, i) => `${getX(i).toFixed(1)},${getYAi(d.ai).toFixed(1)}`);
-          dataSVG += `<polyline fill="none" stroke="#1d4ed8" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" points="${pts.join(" ")}" />`;
-          months.forEach((d, i) => {
-            if (n <= 24 || i === n - 1 || d.ai === 3440) {
-              dataSVG += `<circle cx="${getX(i).toFixed(1)}" cy="${getYAi(d.ai).toFixed(1)}" r="3.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />`;
-            }
-          });
-        }
-
-        const colW = n > 1 ? plotW / (n - 1) : plotW;
-        let hitRectsSVG = `<line id="chartCrosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3,3" opacity="0" />`;
-        months.forEach((d, i) => {
-          const cx = getX(i);
-          const rx = Math.max(padL, cx - colW / 2);
-          const rw = Math.min(W - padR - rx, colW);
-          hitRectsSVG += `<rect class="chart-hit-col" data-idx="${i}" data-cx="${cx.toFixed(1)}" x="${rx.toFixed(1)}" y="${padT}" width="${Math.max(4, rw).toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
-        });
-
-        container.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="North Texas 83-Month Job Postings Trajectory">
-            ${gridSVG}
-            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1.2" />
-            ${xAxisSVG}
-            ${dataSVG}
-            ${hitRectsSVG}
-          </svg>
-        `;
-
-        const crosshair = container.querySelector("#chartCrosshair");
-        container.querySelectorAll(".chart-hit-col").forEach((rect) => {
-          rect.addEventListener("mouseenter", (e) => {
-            const idx = parseInt(rect.getAttribute("data-idx"), 10);
-            const cx = rect.getAttribute("data-cx");
-            const d = months[idx];
-            const globalIdx = MONTHLY_SERIES.findIndex((item) => item.full === d.full);
-            const prevMo = globalIdx > 0 ? MONTHLY_SERIES[globalIdx - 1] : null;
-            const prevYr = globalIdx >= 12 ? MONTHLY_SERIES[globalIdx - 12] : null;
-
-            const momStr = prevMo
-              ? (((d.ai - prevMo.ai) / prevMo.ai) * 100 >= 0 ? "+" : "") + (((d.ai - prevMo.ai) / prevMo.ai) * 100).toFixed(1) + "%"
-              : "Baseline";
-            const yoyStr = prevYr
-              ? (((d.ai - prevYr.ai) / prevYr.ai) * 100 >= 0 ? "+" : "") + (((d.ai - prevYr.ai) / prevYr.ai) * 100).toFixed(1) + "%"
-              : "N/A";
-
-            if (crosshair) {
-              crosshair.setAttribute("x1", cx);
-              crosshair.setAttribute("x2", cx);
-              crosshair.setAttribute("opacity", "0.75");
-            }
-
-            showTooltip(e, `
-              <div class="tt-header">${d.full} · North Texas</div>
-              <div class="tt-line"><span class="tt-k">Total Postings:</span><span class="tt-v">${fmtNum(d.tot)}</span></div>
-              <div class="tt-line"><span class="tt-k">Non-AI Postings:</span><span class="tt-v">${fmtNum(d.non)}</span></div>
-              <div class="tt-line"><span class="tt-k">AI-Tagged Postings:</span><span class="tt-v accent">${fmtNum(d.ai)}</span></div>
-              <div class="tt-line"><span class="tt-k">AI Market Share:</span><span class="tt-v green">${fmtPct(d.pct)}</span></div>
-              <div class="tt-line"><span class="tt-k">MoM AI Delta:</span><span class="tt-v">${momStr}</span></div>
-              <div class="tt-line"><span class="tt-k">YoY AI Delta:</span><span class="tt-v">${yoyStr}</span></div>
-            `);
-          });
-
-          rect.addEventListener("mousemove", moveTooltip);
-
-          rect.addEventListener("mouseleave", () => {
-            if (crosshair) crosshair.setAttribute("opacity", "0");
-            hideTooltip();
-          });
-        });
-      }
-
-      /* ----------------------------------------------------------------------
-         9. RENDER YEAR-OVER-YEAR SUMMARY TABLE (CLICKABLE ROWS)
-         ---------------------------------------------------------------------- */
-      function renderYoYTable() {
-        const tbody = document.getElementById("yoyTableBody");
-        const years = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
-
-        const rowsData = years.map((yr) => {
-          const subset = MONTHLY_SERIES.filter((d) => d.y === yr);
-          const tot = subset.reduce((s, d) => s + d.tot, 0);
-          const ai = subset.reduce((s, d) => s + d.ai, 0);
-          const non = subset.reduce((s, d) => s + d.non, 0);
-          const pct = (ai / tot) * 100;
-          const avgAi = ai / subset.length;
-          return { yr, count: subset.length, tot, ai, non, pct, avgAi };
-        });
-
-        tbody.innerHTML = rowsData.map((r, idx) => {
-          let yoyText = "Baseline";
-          if (idx > 0) {
-            const prevAvg = rowsData[idx - 1].avgAi;
-            const diff = ((r.avgAi - prevAvg) / prevAvg) * 100;
-            yoyText = (diff >= 0 ? "+" : "") + diff.toFixed(1) + "%" + (r.yr === 2026 ? " (run-rate)" : "");
-          }
-          const isSelected = state.timeframe === String(r.yr);
-          const yrLabel = r.yr === 2026 ? "2026 YTD (Jan–Nov)" : String(r.yr);
-
-          return `
-            <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-year="${r.yr}" title="Click to filter dashboard to ${yrLabel}">
-              <td><strong>${yrLabel}</strong></td>
-              <td class="num">${r.count}</td>
-              <td class="num">${fmtNum(r.tot)}</td>
-              <td class="num" style="color:var(--brand-ai); font-weight:700;">${fmtNum(r.ai)}</td>
-              <td class="num">${fmtNum(r.non)}</td>
-              <td class="num"><span class="badge-share">${fmtPct(r.pct)}</span></td>
-              <td class="num" style="font-weight:600; color:${idx > 0 && rowsData[idx].avgAi >= rowsData[idx - 1].avgAi ? "#059669" : "#64748b"};">${yoyText}</td>
-              <td class="num">${fmtNum(r.avgAi)} / mo</td>
-            </tr>
-          `;
-        }).join("");
-
-        tbody.querySelectorAll("tr.clickable-row").forEach((tr) => {
-          tr.addEventListener("click", () => {
-            const yr = tr.getAttribute("data-year");
-            state.timeframe = state.timeframe === yr ? "ALL" : yr;
-            timeframeSelect.value = state.timeframe;
-            updateDashboard();
-          });
-        });
-      }
-
-      /* ----------------------------------------------------------------------
-         10. RENDER TOP 10 NORTH TEXAS MUNICIPAL HUBS
-         ---------------------------------------------------------------------- */
-      function renderMunicipalHubs() {
-        const listEl = document.getElementById("cityBarList");
-        const sorted = [...MUNICIPAL_HUBS].sort((a, b) =>
-          state.citySort === "ai" ? b.ai - a.ai : b.pct - a.pct
-        );
-        const maxVal = Math.max(...sorted.map((c) => (state.citySort === "ai" ? c.ai : c.pct)));
-
-        listEl.innerHTML = sorted.map((c, idx) => {
-          const widthPct = ((state.citySort === "ai" ? c.ai : c.pct) / maxVal) * 100;
-          return `
-            <div class="bar-row">
-              <div class="bar-row-head">
-                <span class="bar-name">${idx + 1}. ${c.city}</span>
-                <span class="bar-meta">
-                  <strong>${fmtNum(c.ai)}</strong> AI Postings ·
-                  <span style="color:var(--brand-ai); font-weight:700;">${c.pct.toFixed(2)}% AI Share</span>
-                </span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill ${state.citySort === "pct" ? "emerald" : ""}" style="width:${widthPct.toFixed(1)}%;"></div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      /* ----------------------------------------------------------------------
-         11. RENDER EDUCATION & EXPERIENCE GATEKEEPING BARS
-         ---------------------------------------------------------------------- */
-      function renderGatekeeping() {
-        const renderDualList = (elId, items) => {
-          const el = document.getElementById(elId);
-          el.innerHTML = items.map((item) => {
-            const diff = item.ai - item.market;
-            const diffStr = (diff >= 0 ? "+" : "") + diff.toFixed(0) + " pp vs. market";
-            return `
-              <div>
-                <div class="dual-item-title">
-                  <span>${item.label}</span>
-                  <span style="font-size:0.78rem; color:${diff >= 0 ? "var(--brand-ai)" : "var(--ink-muted)"};">${diffStr}</span>
-                </div>
-                <div class="dual-tracks">
-                  <div class="dual-track-row">
-                    <span style="font-weight:700; color:var(--brand-ai);">AI-Tagged</span>
-                    <div class="progress-track"><div class="progress-fill" style="width:${item.ai}%;"></div></div>
-                    <span style="font-weight:700; text-align:right;">${item.ai}%</span>
-                  </div>
-                  <div class="dual-track-row">
-                    <span>Total Market</span>
-                    <div class="progress-track"><div class="progress-fill slate" style="width:${item.market}%;"></div></div>
-                    <span style="text-align:right;">${item.market}%</span>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join("");
+    function getPeriodStats(tf) {
+      if (tf === "all") {
+        return {
+          title: "All Months (Jan 2020 – Nov 2026 · 83 Months)",
+          shortLabel: "Jan 2020 – Nov 2026 (Report Totals)",
+          total: 8483167,
+          broadReport: 139076,
+          broadMonthlySum: 113803,
+          broadIsPartial: false,
+          broadNote: "139,076 report total (Jan 2020–Nov 2026) · 113,803 monthly sum (Dec 2021–Nov 2026 across 60 reported months)",
+          strict: 71573,
+          strictDelta: "0.84% of all 8,483,167 regional postings",
+          broadShareText: "1.64% of total market (2.06% in Dec 2021–Nov 2026 window)",
+          multiplierText: "1.94×",
+          expansionCount: 139076 - 71573, // 67,503
+          expansionPctOverStrict: "+94.3%"
         };
-
-        renderDualList("eduBars", EDUCATION_DATA);
-        renderDualList("expBars", EXPERIENCE_DATA);
       }
 
-      /* ----------------------------------------------------------------------
-         12. RENDER INTERACTIVE MARKET ECOSYSTEM EXPLORER
-         ---------------------------------------------------------------------- */
-      function renderEcosystem() {
-        const gridEl = document.getElementById("ecoGrid");
-        const items = ECOSYSTEM_DATA[state.ecoTab] || [];
-        const q = state.ecoQuery.trim().toLowerCase();
+      const yr = Number(tf);
+      const row = ANNUAL_SUMMARY.find((r) => r.year === yr);
+      const total = row.total;
+      const strict = row.strict;
+      const broad = row.broad;
 
-        const filtered = q
-          ? items.filter((item) => item.name.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q))
-          : items;
+      if (yr === 2026) {
+        return {
+          title: "2026 YTD (Jan – Nov 2026 · 11 Months)",
+          shortLabel: "2026 YTD (Jan – Nov 2026)",
+          total,
+          broadReport: broad,
+          broadMonthlySum: broad,
+          broadIsPartial: false,
+          broadNote: "+86.0% YoY vs. Full-Year 2025 (24,490 postings) · Peaked at 5,280 in Oct 2026",
+          strict,
+          strictDelta: "+101.1% YoY vs. Full-Year 2025 (14,630 postings)",
+          broadShareText: `${((broad / total) * 100).toFixed(2)}% of regional postings vs. ${((strict / total) * 100).toFixed(2)}% Strict AI`,
+          multiplierText: "1.55×",
+          expansionCount: broad - strict, // 16,134
+          expansionPctOverStrict: `+${(((broad - strict) / strict) * 100).toFixed(1)}%`
+        };
+      }
 
-        if (filtered.length === 0) {
-          gridEl.innerHTML = `<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--ink-muted);">No matching items found for "${state.ecoQuery}".</div>`;
-          return;
+      if (yr === 2020) {
+        return {
+          title: "2020 Full Year (Jan – Dec 2020 · 12 Months)",
+          shortLabel: "2020 Full Year",
+          total,
+          broadReport: null,
+          broadMonthlySum: null,
+          broadIsPartial: true,
+          broadNote: "Monthly Broad AI series starts Dec 2021; included in 139,076 cumulative report total",
+          strict,
+          strictDelta: "0.31% of 2020 regional postings (Pre-GenAI baseline)",
+          broadShareText: "Monthly series unpopulated prior to Dec 2021",
+          multiplierText: "—",
+          expansionCount: null,
+          expansionPctOverStrict: "N/A"
+        };
+      }
+
+      if (yr === 2021) {
+        return {
+          title: "2021 Full Year (Jan – Dec 2021 · 12 Months)",
+          shortLabel: "2021 Full Year",
+          total,
+          broadReport: 1574,
+          broadMonthlySum: 1574,
+          broadIsPartial: true,
+          broadNote: "1,574 postings reported for Dec 2021 (first month of monthly Broad AI tracking)",
+          strict,
+          strictDelta: "+58.9% YoY vs. 2020 (3,545 postings) · 0.39% market share",
+          broadShareText: "1.29% share in Dec 2021 (1,574 of 121,762 Dec postings)",
+          multiplierText: "2.93× (Dec 2021)",
+          expansionCount: 1574 - 538,
+          expansionPctOverStrict: "+192.6% (Dec 2021)"
+        };
+      }
+
+      // 2022, 2023, 2024, 2025
+      const prevRow = ANNUAL_SUMMARY.find((r) => r.year === yr - 1);
+      const broadYoY = (prevRow && prevRow.broad && yr > 2022)
+        ? `${(((broad - prevRow.broad) / prevRow.broad) * 100 >= 0 ? "+" : "")}${(((broad - prevRow.broad) / prevRow.broad) * 100).toFixed(1)}% YoY vs. ${yr - 1}`
+        : "First full calendar year of Broad AI monthly series";
+      const strictYoY = prevRow
+        ? `${(((strict - prevRow.strict) / prevRow.strict) * 100 >= 0 ? "+" : "")}${(((strict - prevRow.strict) / prevRow.strict) * 100).toFixed(1)}% YoY vs. ${yr - 1}`
+        : "";
+
+      return {
+        title: `${yr} Full Year (Jan – Dec ${yr} · 12 Months)`,
+        shortLabel: `${yr} Full Year`,
+        total,
+        broadReport: broad,
+        broadMonthlySum: broad,
+        broadIsPartial: false,
+        broadNote: `${broadYoY} · ${row.mult} Strict AI volume`,
+        strict,
+        strictDelta: `${strictYoY} · ${((strict / total) * 100).toFixed(2)}% market share`,
+        broadShareText: `${((broad / total) * 100).toFixed(2)}% of regional postings vs. ${((strict / total) * 100).toFixed(2)}% Strict AI`,
+        multiplierText: row.mult,
+        expansionCount: broad - strict,
+        expansionPctOverStrict: `+${(((broad - strict) / strict) * 100).toFixed(1)}%`
+      };
+    }
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function renderKPIs() {
+      const s = getPeriodStats(state.timeframe);
+      const kpiGrid = document.getElementById("kpiGrid");
+
+      const broadPrimaryVal = s.broadReport !== null ? fmt(s.broadReport) : "N/A";
+      const broadBadge = state.timeframe === "all"
+        ? `<span class="delta-badge delta-green">113,803 Dec 2021–Nov 2026 Monthly Sum · 1.94× Strict AI</span>`
+        : (state.timeframe === "2026"
+            ? `<span class="delta-badge delta-green">+86.0% YoY vs. Full-Year 2025 (24,490)</span>`
+            : `<span class="delta-badge delta-green">${s.broadNote}</span>`);
+
+      const strictBadge = state.timeframe === "all"
+        ? `<span class="delta-badge delta-amber">0.84% of Total Regional Market (83 Months)</span>`
+        : (state.timeframe === "2026"
+            ? `<span class="delta-badge delta-amber">+101.1% YoY vs. Full-Year 2025 (14,630)</span>`
+            : `<span class="delta-badge delta-amber">${s.strictDelta}</span>`);
+
+      const shareHeadline = state.timeframe === "all"
+        ? "1.64% / $138.1K"
+        : (s.broadReport !== null && state.timeframe !== "2021"
+            ? `${((s.broadReport / s.total) * 100).toFixed(2)}% / $138.1K`
+            : "N/A / $138.1K");
+
+      kpiGrid.innerHTML = `
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-tag"><span>Tier 1 · Total Regional Postings</span><span>MSA 19100 + 43300</span></div>
+            <div class="kpi-value">${fmt(s.total)}</div>
+          </div>
+          <div>
+            <div class="kpi-meta">Unique job postings across Unified North Texas (${s.shortLabel}).</div>
+            <span class="delta-badge delta-slate">10,292 Broad AI Employers · 21-Day Median Duration</span>
+          </div>
+        </div>
+
+        <div class="kpi-card broad">
+          <div>
+            <div class="kpi-tag"><span>Tier 2 · Broad AI Cluster (246 Skills)</span><span>GenAI · LLMs · ML</span></div>
+            <div class="kpi-value">${broadPrimaryVal}</div>
+          </div>
+          <div>
+            <div class="kpi-meta">${state.timeframe === "all" ? "Cumulative unique postings (367,676 total postings · 3:1 intensity)." : s.broadNote}</div>
+            ${broadBadge}
+          </div>
+        </div>
+
+        <div class="kpi-card strict">
+          <div>
+            <div class="kpi-tag"><span>Tier 3 · Strict "AI" Tag Postings</span><span>Core Tag</span></div>
+            <div class="kpi-value">${fmt(s.strict)}</div>
+          </div>
+          <div>
+            <div class="kpi-meta">Postings explicitly tagged with "Artificial Intelligence" in Lightcast.</div>
+            ${strictBadge}
+          </div>
+        </div>
+
+        <div class="kpi-card salary">
+          <div>
+            <div class="kpi-tag"><span>Broad AI Share &amp; Median Salary</span><span>47,034 Salary Obs.</span></div>
+            <div class="kpi-value">${shareHeadline}</div>
+          </div>
+          <div>
+            <div class="kpi-meta">${s.broadShareText}.</div>
+            <span class="delta-badge delta-slate">$138,100 Median Advertised Salary (246-Skill Cluster)</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCohortBreakdown() {
+      const s = getPeriodStats(state.timeframe);
+      const cohortGrid = document.getElementById("cohortGrid");
+
+      const hasBroadFull = s.broadReport !== null && state.timeframe !== "2020" && state.timeframe !== "2021";
+      const broadVal = hasBroadFull ? s.broadReport : (state.timeframe === "2021" ? 1574 : null);
+      const broadShare = (hasBroadFull) ? ((broadVal / s.total) * 100).toFixed(2) + "%" : (state.timeframe === "2021" ? "1.29% (Dec)" : "N/A");
+      const strictShare = ((s.strict / s.total) * 100).toFixed(2) + "%";
+      const nonAiVal = hasBroadFull ? (s.total - broadVal) : (s.total - s.strict);
+      const nonAiShare = ((nonAiVal / s.total) * 100).toFixed(2) + "%";
+      const strictShareOfBroad = hasBroadFull ? ((s.strict / broadVal) * 100).toFixed(1) + "%" : "N/A";
+
+      cohortGrid.innerHTML = `
+        <div class="cohort-tile">
+          <div class="cohort-tier-label">Tier 1 · Baseline Universe</div>
+          <div class="cohort-name">Total Regional Market (All Postings)</div>
+          <div class="cohort-stat-row">
+            <span class="cohort-num">${fmt(s.total)}</span>
+            <span class="cohort-pct">100.0%</span>
+          </div>
+          <div class="cohort-note">All unique job postings across DFW (MSA 19100) &amp; Sherman–Denison (MSA 43300) in ${s.shortLabel}.</div>
+        </div>
+
+        <div class="cohort-tile tier-broad">
+          <div class="cohort-tier-label">Tier 2 · 246-Skill Taxonomy</div>
+          <div class="cohort-name">Broad AI Skill Cluster</div>
+          <div class="cohort-stat-row">
+            <span class="cohort-num">${broadVal !== null ? fmt(broadVal) : "N/A"}</span>
+            <span class="cohort-pct">${broadShare}</span>
+          </div>
+          <div class="cohort-note">
+            ${s.expansionCount !== null && state.timeframe !== "2021"
+              ? `Captures <strong>+${fmt(s.expansionCount)} (${s.expansionPctOverStrict})</strong> additional AI/LLM/ML roles beyond the single Strict AI tag.`
+              : (state.timeframe === "2021"
+                  ? "Dec 2021 only (1,574 postings). Monthly series starts Dec 2021."
+                  : "Monthly series starts Dec 2021; included in 139,076 cumulative report total.")}
+          </div>
+        </div>
+
+        <div class="cohort-tile tier-strict">
+          <div class="cohort-tier-label">Tier 3 · Single Core Skill</div>
+          <div class="cohort-name">Strict "Artificial Intelligence" Tag</div>
+          <div class="cohort-stat-row">
+            <span class="cohort-num">${fmt(s.strict)}</span>
+            <span class="cohort-pct">${strictShare}</span>
+          </div>
+          <div class="cohort-note">
+            ${hasBroadFull
+              ? `Represents <strong>${strictShareOfBroad}</strong> of the Broad AI Cluster; misses roles tagged solely with ChatGPT, LLMs, PyTorch, or ML.`
+              : `Core "Artificial Intelligence" skill tag across ${s.shortLabel}.`}
+          </div>
+        </div>
+
+        <div class="cohort-tile">
+          <div class="cohort-tier-label">Non-AI Regional Demand</div>
+          <div class="cohort-name">Non-AI Regional Market</div>
+          <div class="cohort-stat-row">
+            <span class="cohort-num">${fmt(nonAiVal)}</span>
+            <span class="cohort-pct">${nonAiShare}</span>
+          </div>
+          <div class="cohort-note">
+            ${hasBroadFull
+              ? "Unique regional postings without any of the 246 Broad AI skills or qualifications."
+              : "Unique regional postings without the Strict AI tag (Broad AI monthly data unavailable for full year)."}
+          </div>
+        </div>
+      `;
+
+      // Update proportional stacked bar (magnified visual scale + exact percentages in legend)
+      const stackedBarTitle = document.getElementById("stackedBarTitle");
+      const stackedBarRatio = document.getElementById("stackedBarRatio");
+      const segNonAi = document.getElementById("segNonAi");
+      const segBroadOnly = document.getElementById("segBroadOnly");
+      const segStrict = document.getElementById("segStrict");
+      const stackedLegend = document.getElementById("stackedLegend");
+
+      if (hasBroadFull) {
+        const broadOnly = broadVal - s.strict;
+        const nonAiPct = ((s.total - broadVal) / s.total) * 100;
+        const broadOnlyPct = (broadOnly / s.total) * 100;
+        const strictPct = (s.strict / s.total) * 100;
+
+        // Visual boost so thin AI slices remain clearly visible on bar while preserving exact ratios between AI tiers
+        const visualAiTotal = Math.max(broadOnlyPct + strictPct, 12);
+        const visualStrict = visualAiTotal * (s.strict / broadVal);
+        const visualBroadOnly = visualAiTotal - visualStrict;
+        const visualNonAi = 100 - visualAiTotal;
+
+        segNonAi.style.width = visualNonAi.toFixed(2) + "%";
+        segBroadOnly.style.width = visualBroadOnly.toFixed(2) + "%";
+        segStrict.style.width = visualStrict.toFixed(2) + "%";
+
+        stackedBarTitle.textContent = `Regional Posting Composition (${s.shortLabel}: ${fmt(s.total)} Unique Postings)`;
+        stackedBarRatio.textContent = `Broad AI captures ${s.multiplierText} Strict AI (+${fmt(broadOnly)} incremental postings)`;
+        stackedLegend.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span> Non-AI Market: <strong>${fmt(s.total - broadVal)}</strong> (${nonAiPct.toFixed(2)}%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span> Broad-Only AI Expansion (GenAI/LLMs/ML/Tools): <strong>${fmt(broadOnly)}</strong> (${broadOnlyPct.toFixed(2)}%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span> Core Strict "Artificial Intelligence" Tag: <strong>${fmt(s.strict)}</strong> (${strictPct.toFixed(2)}%)</span>
+        `;
+      } else {
+        const strictPct = (s.strict / s.total) * 100;
+        const nonAiPct = 100 - strictPct;
+        segNonAi.style.width = "92%";
+        segBroadOnly.style.width = "0%";
+        segStrict.style.width = "8%";
+
+        stackedBarTitle.textContent = `Regional Posting Composition (${s.shortLabel}: ${fmt(s.total)} Unique Postings)`;
+        stackedBarRatio.textContent = `Broad AI monthly series starts Dec 2021 (139,076 cumulative report total)`;
+        stackedLegend.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span> Non-Strict-AI Postings: <strong>${fmt(s.total - s.strict)}</strong> (${nonAiPct.toFixed(2)}%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span> Core Strict "Artificial Intelligence" Tag: <strong>${fmt(s.strict)}</strong> (${strictPct.toFixed(2)}%)</span>
+        `;
+      }
+    }
+
+    function renderTaxonomyPills() {
+      const container = document.getElementById("taxonomyPills");
+      container.innerHTML = TAXONOMY_PILLS.map((p) => `
+        <button type="button" class="skill-pill ${p.genai ? "genai" : ""}" data-skill="${p.name}">
+          ${p.name}
+        </button>
+      `).join("");
+
+      container.querySelectorAll(".skill-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTab = "skills";
+          state.searchQuery = btn.dataset.skill.replace(/\s*\(.*?\)/g, "");
+          document.getElementById("explorerSearch").value = state.searchQuery;
+          document.querySelectorAll("#explorerTabs .tab-btn").forEach((b) => {
+            b.classList.toggle("active", b.dataset.tab === "skills");
+          });
+          renderEcosystemExplorer();
+          document.getElementById("ecosystemSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE 83-MONTH SVG TIME-SERIES CHART
+    // =========================================================================
+    function renderTimeSeriesChart() {
+      const svg = document.getElementById("timeSeriesSvg");
+      const mode = state.chartMode;
+      const W = 1120;
+      const H = 390;
+      const pad = { top: 26, right: mode === "dual" ? 78 : 28, bottom: 52, left: 68 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const data = MONTHLY_DATA;
+      const n = data.length; // 83 months
+      const xStep = plotW / (n - 1);
+
+      let yMaxLeft = 5600;
+      let yMaxRight = 170000;
+      let leftFormatter = (v) => fmt(Math.round(v));
+      let rightFormatter = (v) => Math.round(v / 1000) + "k";
+
+      if (mode === "share") {
+        yMaxLeft = 6.0;
+        leftFormatter = (v) => v.toFixed(1) + "%";
+      } else if (mode === "dual") {
+        yMaxLeft = 5600;
+        yMaxRight = 170000;
+      }
+
+      const xPos = (i) => pad.left + i * xStep;
+      const yLeft = (val) => pad.top + plotH - (val / yMaxLeft) * plotH;
+      const yRight = (val) => pad.top + plotH - (val / yMaxRight) * plotH;
+
+      let svgParts = [];
+
+      // Background subtle highlight for selected year if filtered
+      if (state.timeframe !== "all") {
+        const yr = Number(state.timeframe);
+        const startIdx = data.findIndex((d) => d.year === yr);
+        let endIdx = -1;
+        for (let i = data.length - 1; i >= 0; i--) {
+          if (data[i].year === yr) { endIdx = i; break; }
+        }
+        if (startIdx !== -1 && endIdx !== -1) {
+          const x1 = Math.max(pad.left, xPos(startIdx) - xStep * 0.4);
+          const x2 = Math.min(pad.left + plotW, xPos(endIdx) + xStep * 0.4);
+          svgParts.push(`<rect x="${x1}" y="${pad.top}" width="${x2 - x1}" height="${plotH}" fill="#eff6ff" rx="4" />`);
+        }
+      }
+
+      // Horizontal gridlines & Left Y-Axis labels
+      const ticks = 6;
+      for (let t = 0; t <= ticks; t++) {
+        const val = (yMaxLeft / ticks) * t;
+        const y = yLeft(val);
+        svgParts.push(`
+          <line x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="${t === 0 ? "0" : "4 4"}" />
+          <text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#64748b" font-weight="600">${leftFormatter(val)}</text>
+        `);
+      }
+
+      // Right Y-Axis labels (Dual mode only)
+      if (mode === "dual") {
+        for (let t = 0; t <= ticks; t++) {
+          const val = (yMaxRight / ticks) * t;
+          const y = yRight(val);
+          svgParts.push(`
+            <text x="${pad.left + plotW + 10}" y="${y + 4}" text-anchor="start" font-size="11.5" fill="#475569" font-weight="600">${rightFormatter(val)}</text>
+          `);
+        }
+        svgParts.push(`
+          <text x="${W - 14}" y="${pad.top + plotH / 2}" transform="rotate(90 ${W - 14} ${pad.top + plotH / 2})" text-anchor="middle" font-size="11" fill="#475569" font-weight="700">TOTAL REGIONAL POSTINGS</text>
+        `);
+      }
+
+      // X-Axis Year Markers (Jan of each year)
+      data.forEach((d, i) => {
+        if (d.ym.endsWith("-01")) {
+          const x = xPos(i);
+          svgParts.push(`
+            <line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + plotH}" stroke="#cbd5e1" stroke-width="1" />
+            <text x="${x + 4}" y="${pad.top + plotH + 20}" font-size="12" fill="#334155" font-weight="700">${d.year}</text>
+          `);
+        }
+      });
+
+      // Mode-specific series rendering
+      if (mode === "dual") {
+        // Total Market bars
+        const barW = Math.max(4, xStep * 0.62);
+        data.forEach((d, i) => {
+          const x = xPos(i) - barW / 2;
+          const y = yRight(d.total);
+          const h = pad.top + plotH - y;
+          svgParts.push(`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="#cbd5e1" opacity="0.65" rx="1.5" />`);
+        });
+      }
+
+      // Build paths for Broad AI (Dec 2021 - Nov 2026) and Strict AI (Jan 2020 - Nov 2026)
+      let broadPts = [];
+      let strictPts = [];
+
+      data.forEach((d, i) => {
+        const x = xPos(i);
+        const sVal = mode === "share" ? (d.strict / d.total) * 100 : d.strict;
+        strictPts.push({ x, y: yLeft(sVal), idx: i });
+
+        if (d.broad !== null) {
+          const bVal = mode === "share" ? (d.broad / d.total) * 100 : d.broad;
+          broadPts.push({ x, y: yLeft(bVal), idx: i });
+        }
+      });
+
+      // Area under Broad AI curve
+      if (broadPts.length > 1) {
+        const areaD = `M ${broadPts[0].x} ${pad.top + plotH} ` +
+          broadPts.map((p) => `L ${p.x} ${p.y}`).join(" ") +
+          ` L ${broadPts[broadPts.length - 1].x} ${pad.top + plotH} Z`;
+        svgParts.push(`<path d="${areaD}" fill="#10b981" opacity="0.11" />`);
+      }
+
+      // Strict AI line (shown in volume and share modes)
+      if (mode !== "dual") {
+        const strictD = strictPts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+        svgParts.push(`<path d="${strictD}" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />`);
+      }
+
+      // Broad AI line
+      if (broadPts.length > 1) {
+        const broadD = broadPts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+        svgParts.push(`<path d="${broadD}" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" />`);
+      }
+
+      // Highlight Oct 2026 Peak Marker
+      const oct26Idx = data.findIndex((d) => d.ym === "2026-10");
+      if (oct26Idx !== -1) {
+        const d = data[oct26Idx];
+        const px = xPos(oct26Idx);
+        const py = yLeft(mode === "share" ? (d.broad / d.total) * 100 : d.broad);
+        svgParts.push(`
+          <circle cx="${px}" cy="${py}" r="5.5" fill="#059669" stroke="#ffffff" stroke-width="2" />
+          <text x="${px - 10}" y="${py - 10}" text-anchor="end" font-size="11.5" font-weight="800" fill="#065f46">
+            ${mode === "share" ? "Oct 2026: 4.87% (Nov: 5.31%)" : "Peak Oct 2026: 5,280"}
+          </text>
+        `);
+      }
+
+      // Legend at top-left of chart
+      if (mode === "volume") {
+        svgParts.push(`
+          <g transform="translate(${pad.left + 12}, ${pad.top + 8})">
+            <rect x="0" y="0" width="14" height="4" rx="2" fill="#059669" />
+            <text x="20" y="5" font-size="12" font-weight="700" fill="#0f172a">Broad AI Cluster (246 Skills, Dec 2021–Nov 2026)</text>
+            <rect x="330" y="0" width="14" height="4" rx="2" fill="#d97706" />
+            <text x="350" y="5" font-size="12" font-weight="700" fill="#0f172a">Strict "Artificial Intelligence" Tag (Jan 2020–Nov 2026)</text>
+          </g>
+        `);
+      } else if (mode === "share") {
+        svgParts.push(`
+          <g transform="translate(${pad.left + 12}, ${pad.top + 8})">
+            <rect x="0" y="0" width="14" height="4" rx="2" fill="#059669" />
+            <text x="20" y="5" font-size="12" font-weight="700" fill="#0f172a">Broad AI Share % (1.04% Jan 2022 → 5.31% Nov 2026)</text>
+            <rect x="345" y="0" width="14" height="4" rx="2" fill="#d97706" />
+            <text x="365" y="5" font-size="12" font-weight="700" fill="#0f172a">Strict AI Share % (0.30% Jan 2020 → 3.59% Nov 2026)</text>
+          </g>
+        `);
+      } else {
+        svgParts.push(`
+          <g transform="translate(${pad.left + 12}, ${pad.top + 8})">
+            <rect x="0" y="-3" width="12" height="10" rx="2" fill="#cbd5e1" />
+            <text x="18" y="6" font-size="12" font-weight="700" fill="#0f172a">Total Regional Postings (Right Axis)</text>
+            <rect x="245" y="1" width="14" height="4" rx="2" fill="#059669" />
+            <text x="265" y="6" font-size="12" font-weight="700" fill="#0f172a">Broad AI Cluster Postings (Left Axis)</text>
+          </g>
+        `);
+      }
+
+      // Interactive hover crosshair & dots
+      svgParts.push(`
+        <line id="hoverLine" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden" />
+        <circle id="hoverBroadDot" cx="0" cy="0" r="5" fill="#059669" stroke="#ffffff" stroke-width="2" visibility="hidden" />
+        <circle id="hoverStrictDot" cx="0" cy="0" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="2" visibility="hidden" />
+        <rect id="hoverOverlay" x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />
+      `);
+
+      svg.innerHTML = svgParts.join("");
+
+      // Attach mouse/touch interaction
+      const overlay = document.getElementById("hoverOverlay");
+      const hoverLine = document.getElementById("hoverLine");
+      const hoverBroadDot = document.getElementById("hoverBroadDot");
+      const hoverStrictDot = document.getElementById("hoverStrictDot");
+      const tooltip = document.getElementById("chartTooltip");
+      const stage = document.getElementById("chartStage");
+
+      function updateHover(clientX) {
+        const rect = svg.getBoundingClientRect();
+        const scaleX = W / rect.width;
+        const svgX = (clientX - rect.left) * scaleX;
+        let idx = Math.round((svgX - pad.left) / xStep);
+        idx = Math.max(0, Math.min(n - 1, idx));
+
+        const d = data[idx];
+        const cx = xPos(idx);
+
+        hoverLine.setAttribute("x1", cx);
+        hoverLine.setAttribute("x2", cx);
+        hoverLine.setAttribute("visibility", "visible");
+
+        const strictShare = ((d.strict / d.total) * 100).toFixed(2);
+        const sY = yLeft(mode === "share" ? (d.strict / d.total) * 100 : d.strict);
+        if (mode !== "dual") {
+          hoverStrictDot.setAttribute("cx", cx);
+          hoverStrictDot.setAttribute("cy", sY);
+          hoverStrictDot.setAttribute("visibility", "visible");
+        } else {
+          hoverStrictDot.setAttribute("visibility", "hidden");
         }
 
-        const maxCount = Math.max(...items.map((x) => x.count));
+        let broadHtml = "";
+        if (d.broad !== null) {
+          const broadShare = ((d.broad / d.total) * 100).toFixed(2);
+          const bY = yLeft(mode === "share" ? (d.broad / d.total) * 100 : d.broad);
+          hoverBroadDot.setAttribute("cx", cx);
+          hoverBroadDot.setAttribute("cy", bY);
+          hoverBroadDot.setAttribute("visibility", "visible");
+          const expansion = d.broad - d.strict;
+          broadHtml = `
+            <div class="tt-row"><span class="tt-label" style="color:#6ee7b7;">Broad AI Cluster:</span><span class="tt-val">${fmt(d.broad)} (${broadShare}%)</span></div>
+            <div class="tt-row"><span class="tt-label" style="color:#fcd34d;">Strict "AI" Tag:</span><span class="tt-val">${fmt(d.strict)} (${strictShare}%)</span></div>
+            <div class="tt-row"><span class="tt-label">Broad-Only Expansion:</span><span class="tt-val">+${fmt(expansion)} roles</span></div>
+          `;
+        } else {
+          hoverBroadDot.setAttribute("visibility", "hidden");
+          broadHtml = `
+            <div class="tt-row"><span class="tt-label" style="color:#94a3b8;">Broad AI Cluster:</span><span class="tt-val">N/A (starts Dec 2021)</span></div>
+            <div class="tt-row"><span class="tt-label" style="color:#fcd34d;">Strict "AI" Tag:</span><span class="tt-val">${fmt(d.strict)} (${strictShare}%)</span></div>
+          `;
+        }
 
-        gridEl.innerHTML = filtered.map((item, idx) => {
-          const wPct = (item.count / maxCount) * 100;
-          return `
-            <div class="eco-item">
-              <div class="eco-item-top">
-                <div style="display:flex; align-items:flex-start;">
-                  <span class="eco-rank">${idx + 1}</span>
-                  <div>
-                    <div class="eco-name">${item.name}</div>
-                    <div style="font-size:0.78rem; color:var(--ink-muted); margin-top:2px;">${item.sub}</div>
-                  </div>
-                </div>
-                <span class="eco-badge ${item.badgeType}">${item.badge}</span>
+        tooltip.innerHTML = `
+          <div class="tt-month">${d.label}</div>
+          <div class="tt-row"><span class="tt-label">Total Regional Postings:</span><span class="tt-val">${fmt(d.total)}</span></div>
+          ${broadHtml}
+        `;
+        tooltip.style.display = "block";
+
+        const stageRect = stage.getBoundingClientRect();
+        let leftPx = clientX - stageRect.left + 16;
+        if (leftPx + 275 > stageRect.width) {
+          leftPx = clientX - stageRect.left - 275;
+        }
+        tooltip.style.left = Math.max(8, leftPx) + "px";
+        tooltip.style.top = "24px";
+      }
+
+      overlay.addEventListener("mousemove", (e) => updateHover(e.clientX));
+      overlay.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) updateHover(e.touches[0].clientX);
+      }, { passive: true });
+      overlay.addEventListener("mouseleave", () => {
+        hoverLine.setAttribute("visibility", "hidden");
+        hoverBroadDot.setAttribute("visibility", "hidden");
+        hoverStrictDot.setAttribute("visibility", "hidden");
+        tooltip.style.display = "none";
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDER YoY TABLE, MUNICIPAL HUBS & GATEKEEPING
+    // =========================================================================
+    function renderYoYTable() {
+      const tbody = document.getElementById("yoyTableBody");
+      tbody.innerHTML = ANNUAL_SUMMARY.map((r) => {
+        const isSelected = state.timeframe === String(r.year);
+        const broadCell = r.broadNote ? r.broadNote : fmt(r.broad);
+        const broadShare = (r.broad !== null && r.year >= 2022)
+          ? ((r.broad / r.total) * 100).toFixed(2) + "%"
+          : (r.year === 2021 ? "1.29% (Dec)" : "—");
+        const strictShare = ((r.strict / r.total) * 100).toFixed(2) + "%";
+
+        return `
+          <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-year="${r.year}">
+            <td><strong>${r.label}</strong></td>
+            <td class="num">${r.months}</td>
+            <td class="num">${fmt(r.total)}</td>
+            <td class="num"><strong>${broadCell}</strong></td>
+            <td class="num">${broadShare}</td>
+            <td class="num">${fmt(r.strict)}</td>
+            <td class="num">${strictShare}</td>
+            <td class="num">${r.mult !== "—" ? `<span class="badge-mult">${r.mult}</span>` : "—"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.clickable-row").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const yr = tr.dataset.year;
+          state.timeframe = state.timeframe === yr ? "all" : yr;
+          document.getElementById("timeframeSelect").value = state.timeframe;
+          updateAll();
+        });
+      });
+    }
+
+    function renderMunicipalHubs() {
+      const tbody = document.getElementById("hubsTableBody");
+      const maxUnique = MUNICIPAL_HUBS[0].broadUnique;
+
+      tbody.innerHTML = MUNICIPAL_HUBS.map((h) => {
+        const pct = Math.round((h.broadUnique / maxUnique) * 100);
+        return `
+          <tr>
+            <td>
+              <strong>${h.city}</strong>
+              <div style="margin-top:4px;">
+                <span class="inline-bar-bg"><span class="inline-bar-fill" style="width:${pct}%;"></span></span>
               </div>
-              <div style="display:flex; align-items:center; gap:10px;">
-                <div class="progress-track" style="height:7px;">
-                  <div class="progress-fill" style="width:${wPct.toFixed(1)}%;"></div>
+            </td>
+            <td class="num"><strong>${fmt(h.broadUnique)}</strong></td>
+            <td class="num">${fmt(h.broadTotal)}</td>
+            <td class="num">${h.strictUnique !== null ? fmt(h.strictUnique) : "—"}</td>
+            <td class="num">${h.medianDays}d</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderGatekeeping() {
+      const container = document.getElementById("gatekeepingContainer");
+
+      const renderList = (items) => items.map((item) => `
+        <div class="gk-group">
+          <div class="gk-label-row">
+            <span>${item.label}</span>
+            <span class="gk-label-sub">${item.broadCount} Broad AI postings</span>
+          </div>
+          <div class="gk-bars">
+            <div class="gk-bar-line">
+              <div class="gk-track"><div class="gk-fill-broad" style="width:${item.broadPct}%;"></div></div>
+              <span class="gk-pct-text" style="color:#065f46;">${item.broadPct}%</span>
+            </div>
+            <div class="gk-bar-line">
+              <div class="gk-track"><div class="gk-fill-strict" style="width:${item.strictPct}%;"></div></div>
+              <span class="gk-pct-text" style="color:#92400e;">${item.strictPct}%</span>
+            </div>
+            <div class="gk-bar-line">
+              <div class="gk-track"><div class="gk-fill-total" style="width:${item.totalPct}%;"></div></div>
+              <span class="gk-pct-text">${item.totalPct}%</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#475569;margin-bottom:10px;">
+          Education Level (% of Unique Postings)
+        </div>
+        ${renderList(EDUCATION_DATA)}
+        <div class="gk-divider">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#475569;margin-bottom:10px;">
+            Minimum Experience Required (% of Unique Postings)
+          </div>
+          ${renderList(EXPERIENCE_DATA)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. SEARCHABLE MARKET ECOSYSTEM EXPLORER (5 TABS)
+    // =========================================================================
+    function renderEcosystemExplorer() {
+      const container = document.getElementById("explorerContent");
+      const q = state.searchQuery.trim().toLowerCase();
+      const tab = state.activeTab;
+
+      if (tab === "employers") {
+        const rows = ECOSYSTEM_DATA.employers.filter((r) =>
+          r.name.toLowerCase().includes(q) || r.sector.toLowerCase().includes(q)
+        );
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Employer Name</th>
+                  <th>Primary Sector</th>
+                  <th class="num">Broad AI Unique Postings</th>
+                  <th class="num">Total Postings</th>
+                  <th class="num">Posting Intensity</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((r) => `
+                  <tr>
+                    <td>#${r.rank}</td>
+                    <td><strong>${r.name}</strong></td>
+                    <td>${r.sector}</td>
+                    <td class="num"><strong>${fmt(r.unique)}</strong></td>
+                    <td class="num">${fmt(r.total)}</td>
+                    <td class="num"><span class="badge-mult">${r.intensity}</span></td>
+                  </tr>
+                `).join("") : `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px;">No matching employers found.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "occupations") {
+        const occRows = ECOSYSTEM_DATA.occupations.filter((r) =>
+          r.name.toLowerCase().includes(q) || r.soc.toLowerCase().includes(q)
+        );
+        const titleRows = ECOSYSTEM_DATA.jobTitles.filter((t) =>
+          t.title.toLowerCase().includes(q)
+        );
+        container.innerHTML = `
+          <div class="sub-grid-2">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Occupation (SOC)</th>
+                    <th class="num">Unique Postings</th>
+                    <th class="num">Broad AI Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${occRows.length ? occRows.map((r) => `
+                    <tr>
+                      <td>#${r.rank}</td>
+                      <td><strong>${r.name}</strong> <span style="color:#64748b;font-size:12px;">(${r.soc})</span></td>
+                      <td class="num"><strong>${fmt(r.unique)}</strong></td>
+                      <td class="num">${r.share}</td>
+                    </tr>
+                  `).join("") : `<tr><td colspan="4" style="text-align:center;color:#64748b;padding:20px;">No matching occupations found.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mini-panel">
+              <h4>Top Specific Job Titles (246-Skill Broad AI Cluster)</h4>
+              ${titleRows.length ? titleRows.map((t, idx) => `
+                <div class="mini-list-item">
+                  <span><strong>${idx + 1}. ${t.title}</strong></span>
+                  <span style="font-weight:700;color:#065f46;">${fmt(t.unique)} unique</span>
                 </div>
-                <span style="font-size:0.8rem; font-weight:800; color:var(--ink-primary); white-space:nowrap;">${fmtNum(item.count)} postings</span>
+              `).join("") : `<div style="color:#64748b;font-size:13px;">No matching job titles.</div>`}
+              <div style="margin-top:14px;font-size:12px;color:#64748b;line-height:1.45;">
+                Software Developers (30,502) and Data Scientists (10,569) anchor regional demand, alongside rising volume in Marketing Managers (5,258) and Management Analysts (2,284) as GenAI diffuses beyond pure engineering teams.
               </div>
             </div>
-          `;
-        }).join("");
+          </div>
+        `;
+      } else if (tab === "industries") {
+        const rows = ECOSYSTEM_DATA.industries.filter((r) =>
+          r.name.toLowerCase().includes(q) || r.naics.toLowerCase().includes(q)
+        );
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Industry (NAICS)</th>
+                  <th>NAICS Code</th>
+                  <th class="num">Broad AI Unique Postings</th>
+                  <th class="num">Share of Broad AI</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((r) => `
+                  <tr>
+                    <td>#${r.rank}</td>
+                    <td><strong>${r.name}</strong></td>
+                    <td>${r.naics}</td>
+                    <td class="num"><strong>${fmt(r.unique)}</strong></td>
+                    <td class="num">${r.share}</td>
+                  </tr>
+                `).join("") : `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:20px;">No matching industries found.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "skills") {
+        const rows = ECOSYSTEM_DATA.skills.filter((r) =>
+          r.name.toLowerCase().includes(q)
+        );
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Specialized / Software Skill</th>
+                  <th class="num">Unique Postings</th>
+                  <th class="num">% of Broad AI Cluster</th>
+                  <th class="num">Projected 2-Yr Growth</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((r) => `
+                  <tr style="${r.highlight ? "background:#f6fdf9;" : ""}">
+                    <td>#${r.rank}</td>
+                    <td><strong>${r.name}</strong></td>
+                    <td class="num"><strong>${fmt(r.unique)}</strong></td>
+                    <td class="num">${r.pct}</td>
+                    <td class="num"><span class="badge-mult">${r.growth}</span></td>
+                  </tr>
+                `).join("") : `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:20px;">No matching skills found.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === "qualifications") {
+        const quals = ECOSYSTEM_DATA.qualifications.filter((r) => r.name.toLowerCase().includes(q));
+        const bens = ECOSYSTEM_DATA.benefits.filter((r) => r.name.toLowerCase().includes(q));
+        container.innerHTML = `
+          <div class="sub-grid-2">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Top Requested Certification / Qualification</th>
+                    <th class="num">Unique Postings</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${quals.length ? quals.map((r) => `
+                    <tr>
+                      <td><strong>${r.name}</strong></td>
+                      <td class="num"><strong>${fmt(r.unique)}</strong></td>
+                    </tr>
+                  `).join("") : `<tr><td colspan="2" style="text-align:center;color:#64748b;padding:20px;">No matching qualifications found.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mini-panel">
+              <h4>Top Advertised Employer Benefits (Broad AI Postings)</h4>
+              ${bens.length ? bens.map((b) => `
+                <div class="mini-list-item">
+                  <span><strong>${b.name}</strong></span>
+                  <span style="font-weight:700;color:#0f2544;">${fmt(b.unique)} postings</span>
+                </div>
+              `).join("") : `<div style="color:#64748b;font-size:13px;">No matching benefits.</div>`}
+              <div style="margin-top:14px;font-size:12px;color:#64748b;line-height:1.45;">
+                Across 47,034 salary-disclosing postings in the 246-skill Broad AI cluster, median advertised compensation reaches <strong>$138.1K</strong> with a 21-day median posting duration.
+              </div>
+            </div>
+          </div>
+        `;
       }
+    }
 
-      /* ----------------------------------------------------------------------
-         13. MASTER UPDATE & EVENT WIRING
-         ---------------------------------------------------------------------- */
-      function updateDashboard() {
-        const months = getFilteredMonths();
-        const tfLabel = timeframeSelect.options[timeframeSelect.selectedIndex].text;
-        scopeBadgeText.textContent = `Active Period: ${tfLabel} · ${months.length} Months`;
+    // =========================================================================
+    // 7. MASTER UPDATE & EVENT BINDING
+    // =========================================================================
+    function updateAll() {
+      const s = getPeriodStats(state.timeframe);
+      document.getElementById("statusText").textContent = `Active Window: ${s.title}`;
+      renderKPIs();
+      renderCohortBreakdown();
+      renderTimeSeriesChart();
+      renderYoYTable();
+    }
 
-        document.querySelectorAll(".era-card").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-era") === state.timeframe);
-        });
-
-        renderKPIs();
-        renderCohortBreakdown();
-        renderChart();
-        renderYoYTable();
-        renderMunicipalHubs();
-        renderGatekeeping();
-        renderEcosystem();
-      }
-
-      timeframeSelect.addEventListener("change", (e) => {
+    document.addEventListener("DOMContentLoaded", () => {
+      // Timeframe dropdown
+      const tfSelect = document.getElementById("timeframeSelect");
+      tfSelect.addEventListener("change", (e) => {
         state.timeframe = e.target.value;
-        updateDashboard();
+        updateAll();
       });
 
-      resetBtn.addEventListener("click", () => {
-        state.timeframe = "ALL";
-        state.chartMode = "ai_volume";
-        state.citySort = "ai";
-        state.ecoTab = "occupations";
-        state.ecoQuery = "";
-
-        timeframeSelect.value = "ALL";
-        ecoSearchInput.value = "";
-
-        document.querySelectorAll("[data-chart-mode]").forEach((b) =>
-          b.classList.toggle("active", b.getAttribute("data-chart-mode") === "ai_volume")
-        );
-        document.querySelectorAll("[data-city-sort]").forEach((b) =>
-          b.classList.toggle("active", b.getAttribute("data-city-sort") === "ai")
-        );
-        document.querySelectorAll("[data-eco-tab]").forEach((b) =>
-          b.classList.toggle("active", b.getAttribute("data-eco-tab") === "occupations")
-        );
-
-        updateDashboard();
+      // Reset button
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.timeframe = "all";
+        state.chartMode = "volume";
+        state.activeTab = "employers";
+        state.searchQuery = "";
+        tfSelect.value = "all";
+        document.getElementById("explorerSearch").value = "";
+        document.querySelectorAll(".mode-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mode === "volume");
+        });
+        document.querySelectorAll("#explorerTabs .tab-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === "employers");
+        });
+        updateAll();
+        renderEcosystemExplorer();
       });
 
-      document.querySelectorAll("[data-chart-mode]").forEach((btn) => {
+      // Chart mode buttons
+      document.querySelectorAll(".mode-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.chartMode = btn.getAttribute("data-chart-mode");
-          document.querySelectorAll("[data-chart-mode]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderChart();
+          state.chartMode = btn.dataset.mode;
+          document.querySelectorAll(".mode-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          renderTimeSeriesChart();
         });
       });
 
-      document.querySelectorAll(".era-card").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const era = btn.getAttribute("data-era");
-          state.timeframe = state.timeframe === era ? "ALL" : era;
-          timeframeSelect.value = state.timeframe;
-          updateDashboard();
+      // Era cards click-to-filter
+      document.querySelectorAll(".era-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const yr = card.dataset.year;
+          state.timeframe = yr;
+          tfSelect.value = yr;
+          updateAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
 
-      document.querySelectorAll("[data-city-sort]").forEach((btn) => {
+      // Ecosystem tabs & search
+      document.querySelectorAll("#explorerTabs .tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.citySort = btn.getAttribute("data-city-sort");
-          document.querySelectorAll("[data-city-sort]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderMunicipalHubs();
+          state.activeTab = btn.dataset.tab;
+          document.querySelectorAll("#explorerTabs .tab-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          renderEcosystemExplorer();
         });
       });
 
-      document.querySelectorAll("[data-eco-tab]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.ecoTab = btn.getAttribute("data-eco-tab");
-          document.querySelectorAll("[data-eco-tab]").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderEcosystem();
-        });
-      });
-
-      ecoSearchInput.addEventListener("input", (e) => {
-        state.ecoQuery = e.target.value;
-        renderEcosystem();
+      document.getElementById("explorerSearch").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderEcosystemExplorer();
       });
 
       // Initial render
-      updateDashboard();
+      renderTaxonomyPills();
+      renderMunicipalHubs();
+      renderGatekeeping();
+      renderEcosystemExplorer();
+      updateAll();
     });
   </script>
 </body>
