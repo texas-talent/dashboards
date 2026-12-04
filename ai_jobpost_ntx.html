@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>North Texas AI Workforce Intelligence Dashboard</title>
+  <title>North Texas Job Posting Trends &amp; AI Skill Requirements</title>
   <style>
     :root {
       --bg-page: #f4f6f9;
@@ -103,25 +103,50 @@
       line-height: 1.5;
     }
 
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .hero-badge {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
+    .hero-intro-note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid #34d399;
+      border-radius: 10px;
       color: #e2e8f0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 1120px;
     }
 
-    .hero-badge strong {
+    .hero-intro-note p {
+      margin-bottom: 8px;
+    }
+
+    .hero-intro-note ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-intro-note ul {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-intro-note li {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 12.8px;
+      line-height: 1.45;
+    }
+
+    .hero-intro-note li strong {
       color: #ffffff;
+      display: block;
+      margin-bottom: 2px;
     }
 
     /* Sticky Filter Bar */
@@ -1018,15 +1043,28 @@
       <div class="hero-top">
         <div>
           <div class="eyebrow">Workforce Analytics</div>
-          <h1 class="hero-title">North Texas AI Workforce Intelligence Dashboard</h1>
+          <h1 class="hero-title">North Texas Job Posting Trends &amp; AI Skill Requirements</h1>
           <p class="hero-subtitle">
             Unified Regional Labor Market Analysis: Dallas–Fort Worth–Arlington (MSA 19100) &amp; Sherman–Denison (MSA 43300) · Jan 2020 – Nov 2026 · Source: Lightcast Q3 2026 Data Set
           </p>
-          <div class="hero-badges">
-            <span class="hero-badge"><strong>3-Tier Architecture:</strong> Total Market · Broad AI (246 Skills) · Strict "AI" Tag</span>
-            <span class="hero-badge"><strong>1.94×</strong> Broad AI Expansion Over Single Tag</span>
-            <span class="hero-badge"><strong>$138.1K</strong> Broad AI Median Salary</span>
-            <span class="hero-badge"><strong>83 Months</strong> Longitudinal Coverage</span>
+          <div class="hero-intro-note" role="note" aria-label="Dashboard Methodology Overview">
+            <p>
+              <strong>About This Dashboard:</strong> This interactive intelligence tool benchmarks regional hiring across North Texas by comparing overall job demand against postings explicitly tagged with only the core <em>"Artificial Intelligence"</em> skill and a broader cluster of 246 AI-related skills and tools (such as ChatGPT, LLMs, and Prompt Engineering):
+            </p>
+            <ul>
+              <li>
+                <strong>1. Total Regional Job Postings (8,483,167)</strong>
+                All unique job postings across Dallas–Fort Worth–Arlington (MSA 19100) and Sherman–Denison (MSA 43300) from Jan 2020 – Nov 2026.
+              </li>
+              <li>
+                <strong>2. Strict "Artificial Intelligence" Tag (71,573)</strong>
+                Unique postings explicitly containing only the single core <em>"Artificial Intelligence"</em> specialized skill tag.
+              </li>
+              <li>
+                <strong>3. Broad AI-Related Skills Cohort (139,076)</strong>
+                Unique postings requesting any of 246 AI-related skills &amp; qualifications, including ChatGPT, Claude, Google Gemini, LLMs, Prompt Engineering, Generative AI, Machine Learning, LangChain, and AI Agents.
+              </li>
+            </ul>
           </div>
         </div>
       </div>
