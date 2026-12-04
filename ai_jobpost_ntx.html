@@ -525,58 +525,6 @@
       display: inline-block;
     }
 
-    /* Taxonomy Pills */
-    .taxonomy-box {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
-
-    .taxonomy-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .pill-cloud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .skill-pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .skill-pill:hover,
-    .skill-pill.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
-
-    .skill-pill.genai {
-      background: var(--broad-bg);
-      color: var(--broad-dark);
-      border-color: var(--broad-border);
-    }
-
-    .skill-pill.genai:hover,
-    .skill-pill.genai.active {
-      background: var(--broad-dark);
-      color: #ffffff;
-    }
-
     /* Chart Controls & SVG Container */
     .chart-controls {
       display: flex;
@@ -1058,6 +1006,32 @@
       line-height: 1.4;
     }
 
+    /* Municipal Hubs Interactive Row & Tooltip */
+    tbody tr.hub-row {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    tbody tr.hub-row:hover,
+    tbody tr.hub-row.hub-active {
+      background-color: #f0fdf4;
+    }
+
+    .hub-hint {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 6px;
+      opacity: 0.75;
+    }
+
+    tbody tr.hub-row:hover .hub-hint,
+    tbody tr.hub-row.hub-active .hub-hint {
+      color: var(--broad-dark);
+      font-weight: 600;
+      opacity: 1;
+    }
+
     /* Ecosystem Explorer Tabs & Search */
     .explorer-toolbar {
       display: flex;
@@ -1261,11 +1235,6 @@
         </div>
         <div class="stacked-legend" id="stackedLegend"></div>
       </div>
-
-      <div class="taxonomy-box">
-        <div class="taxonomy-title">Broad AI Skill Cluster Taxonomy Highlights (246 Skills &amp; Qualifications — Click any pill to filter Ecosystem Explorer)</div>
-        <div class="pill-cloud" id="taxonomyPills"></div>
-      </div>
     </section>
 
     <!-- 3. Interactive 83-Month Time-Series Chart -->
@@ -1356,7 +1325,7 @@
           <div>
             <h2 class="section-title">Unified North Texas Municipal Hubs (Top 10 Cities)</h2>
             <p class="section-subtitle">
-              Broad AI Cluster (246 Skills) vs. Strict "AI" Tag &amp; Total Regional Market postings (Jan 2020 – Nov 2026)
+              Broad AI Cluster (246 Skills) vs. Strict "AI" Tag &amp; Total Regional Market postings (Jan 2020 – Nov 2026) · Hover or click any city for 3-cohort details
             </p>
           </div>
         </div>
@@ -1401,9 +1370,9 @@
         </div>
       </section>
     </div>
-
-    <!-- Floating / Pinned Tooltip for Gatekeeping Chart -->
+    <!-- Floating / Pinned Tooltip for Gatekeeping & Municipal Hubs -->
     <div id="gkTooltip" class="gk-tooltip" role="tooltip" aria-hidden="true"></div>
+    <div id="hubTooltip" class="gk-tooltip" role="tooltip" aria-hidden="true"></div>
 
     <!-- 6. Searchable 5-Tab Market Ecosystem Explorer -->
     <section class="card" id="ecosystemSection" aria-label="Market Ecosystem Explorer">
@@ -1555,37 +1524,67 @@
       { year: 2026, label: "2026 YTD", months: "11m (Jan–Nov)", total: 1117722, broad: 45552, broadNote: null,                    strict: 29418, mult: "1.55×" }
     ];
 
-    const TAXONOMY_PILLS = [
-      { name: "Generative AI", category: "GenAI & LLMs", genai: true },
-      { name: "ChatGPT", category: "GenAI & LLMs", genai: true },
-      { name: "Claude", category: "GenAI & LLMs", genai: true },
-      { name: "Gemini", category: "GenAI & LLMs", genai: true },
-      { name: "Large Language Models (LLMs)", category: "GenAI & LLMs", genai: true },
-      { name: "Prompt Engineering", category: "GenAI & LLMs", genai: true },
-      { name: "Agentic AI", category: "Agentic AI & Frameworks", genai: true },
-      { name: "LangChain", category: "Agentic AI & Frameworks", genai: true },
-      { name: "Retrieval-Augmented Generation (RAG)", category: "Agentic AI & Frameworks", genai: true },
-      { name: "Machine Learning", category: "Core AI & ML", genai: false },
-      { name: "Artificial Intelligence", category: "Core AI & ML", genai: false },
-      { name: "Deep Learning", category: "Core AI & ML", genai: false },
-      { name: "PyTorch", category: "Cloud & MLOps", genai: false },
-      { name: "TensorFlow", category: "Cloud & MLOps", genai: false },
-      { name: "MLOps", category: "Cloud & MLOps", genai: false },
-      { name: "Natural Language Processing (NLP)", category: "Vision & NLP", genai: false },
-      { name: "Computer Vision", category: "Vision & NLP", genai: false }
-    ];
-
     const MUNICIPAL_HUBS = [
-      { city: "Dallas, TX",        broadUnique: 51128, strictUnique: 26561, totalUnique: 2742810, medianDays: 22 },
-      { city: "Plano, TX",         broadUnique: 24142, strictUnique: 12614, totalUnique: 624190,  medianDays: 21 },
-      { city: "Irving, TX",        broadUnique: 20972, strictUnique: 10724, totalUnique: 588420,  medianDays: 19 },
-      { city: "Fort Worth, TX",    broadUnique: 8851,  strictUnique: 4021,  totalUnique: 942180,  medianDays: 23 },
-      { city: "Richardson, TX",    broadUnique: 6340,  strictUnique: 3382,  totalUnique: 268450,  medianDays: 25 },
-      { city: "Frisco, TX",        broadUnique: 4006,  strictUnique: 2312,  totalUnique: 244120,  medianDays: 20 },
-      { city: "Addison, TX",       broadUnique: 2598,  strictUnique: 1543,  totalUnique: 148910,  medianDays: 22 },
-      { city: "Arlington, TX",     broadUnique: 2077,  strictUnique: 1042,  totalUnique: 312440,  medianDays: 23 },
-      { city: "Coppell, TX",       broadUnique: 1941,  strictUnique: 985,   totalUnique: 112680,  medianDays: 23 },
-      { city: "Grand Prairie, TX", broadUnique: 1325,  strictUnique: 678,   totalUnique: 164920,  medianDays: 19 }
+      {
+        city: "Dallas, TX",
+        broadUnique: 51128, broadTotal: 126984, broadIntensity: "2:1", broadDays: 22,
+        strictUnique: 26561, strictTotal: 62145, strictIntensity: "2:1", strictDays: 21,
+        totalUnique: 2360361, totalAll: 8049347, totalIntensity: "3:1", totalDays: 26
+      },
+      {
+        city: "Plano, TX",
+        broadUnique: 24142, broadTotal: 75541, broadIntensity: "3:1", broadDays: 21,
+        strictUnique: 12614, strictTotal: 36235, strictIntensity: "3:1", strictDays: 21,
+        totalUnique: 655057, totalAll: 2368516, totalIntensity: "4:1", totalDays: 24
+      },
+      {
+        city: "Irving, TX",
+        broadUnique: 20972, broadTotal: 59445, broadIntensity: "3:1", broadDays: 19,
+        strictUnique: 10724, strictTotal: 29980, strictIntensity: "3:1", strictDays: 18,
+        totalUnique: 557393, totalAll: 1980655, totalIntensity: "4:1", totalDays: 24
+      },
+      {
+        city: "Fort Worth, TX",
+        broadUnique: 8851, broadTotal: 24634, broadIntensity: "3:1", broadDays: 23,
+        strictUnique: 4021, strictTotal: 10480, strictIntensity: "3:1", strictDays: 22,
+        totalUnique: 967736, totalAll: 3477139, totalIntensity: "4:1", totalDays: 26
+      },
+      {
+        city: "Richardson, TX",
+        broadUnique: 6340, broadTotal: 15066, broadIntensity: "2:1", broadDays: 25,
+        strictUnique: 3382, strictTotal: 7172, strictIntensity: "2:1", strictDays: 24,
+        totalUnique: 234816, totalAll: 753166, totalIntensity: "3:1", totalDays: 26
+      },
+      {
+        city: "Frisco, TX",
+        broadUnique: 4006, broadTotal: 8552, broadIntensity: "2:1", broadDays: 20,
+        strictUnique: 2312, strictTotal: 4810, strictIntensity: "2:1", strictDays: 20,
+        totalUnique: 245227, totalAll: 793352, totalIntensity: "3:1", totalDays: 26
+      },
+      {
+        city: "Addison, TX",
+        broadUnique: 2598, broadTotal: 7478, broadIntensity: "3:1", broadDays: 22,
+        strictUnique: 1543, strictTotal: 4147, strictIntensity: "3:1", strictDays: 23,
+        totalUnique: 148910, totalAll: 446730, totalIntensity: "3:1", totalDays: 24
+      },
+      {
+        city: "Arlington, TX",
+        broadUnique: 2077, broadTotal: 6293, broadIntensity: "3:1", broadDays: 23,
+        strictUnique: 890, strictTotal: 2716, strictIntensity: "3:1", strictDays: 21,
+        totalUnique: 328826, totalAll: 1274790, totalIntensity: "4:1", totalDays: 27
+      },
+      {
+        city: "Coppell, TX",
+        broadUnique: 1941, broadTotal: 4101, broadIntensity: "2:1", broadDays: 23,
+        strictUnique: 1154, strictTotal: 2283, strictIntensity: "2:1", strictDays: 23,
+        totalUnique: 112680, totalAll: 338040, totalIntensity: "3:1", totalDays: 25
+      },
+      {
+        city: "Grand Prairie, TX",
+        broadUnique: 1325, broadTotal: 3356, broadIntensity: "3:1", broadDays: 19,
+        strictUnique: 604, strictTotal: 1616, strictIntensity: "3:1", strictDays: 18,
+        totalUnique: 177028, totalAll: 633864, totalIntensity: "4:1", totalDays: 26
+      }
     ];
 
     const EDUCATION_DATA = [
@@ -2021,31 +2020,9 @@
         stackedBarRatio.textContent = `Broad AI monthly series starts Dec 2021 (139,076 cumulative report total)`;
         stackedLegend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch" style="background:#94a3b8;"></span> Non-Strict-AI Postings: <strong>${fmt(s.total - s.strict)}</strong> (${nonAiPct.toFixed(2)}%)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span> Core Strict "Artificial Intelligence" Tag: <strong>${fmt(s.strict)}</strong> (${strictPct.toFixed(2)}%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;"></span> Core Strict "AI" Tag: <strong>${fmt(s.strict)}</strong> (${strictPct.toFixed(2)}%)</span>
         `;
       }
-    }
-
-    function renderTaxonomyPills() {
-      const container = document.getElementById("taxonomyPills");
-      container.innerHTML = TAXONOMY_PILLS.map((p) => `
-        <button type="button" class="skill-pill ${p.genai ? "genai" : ""}" data-skill="${p.name}" title="Category: ${p.category}">
-          ${p.name}
-        </button>
-      `).join("");
-
-      container.querySelectorAll(".skill-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeTab = "skills";
-          state.searchQuery = btn.dataset.skill.replace(/\s*\(.*?\)/g, "");
-          document.getElementById("explorerSearch").value = state.searchQuery;
-          document.querySelectorAll("#explorerTabs .tab-btn").forEach((b) => {
-            b.classList.toggle("active", b.dataset.tab === "skills");
-          });
-          renderEcosystemExplorer();
-          document.getElementById("ecosystemSection").scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
     }
 
     // =========================================================================
@@ -2368,25 +2345,186 @@
 
     function renderMunicipalHubs() {
       const tbody = document.getElementById("hubsTableBody");
+      const tooltip = document.getElementById("hubTooltip");
       const maxUnique = MUNICIPAL_HUBS[0].broadUnique;
+      let pinnedIdx = null;
 
-      tbody.innerHTML = MUNICIPAL_HUBS.map((h) => {
-        const pct = Math.round((h.broadUnique / maxUnique) * 100);
+      tbody.innerHTML = MUNICIPAL_HUBS.map((h, idx) => {
+        const pct = ((h.broadUnique / maxUnique) * 100).toFixed(1);
         return `
-          <tr>
+          <tr class="hub-row" data-index="${idx}" tabindex="0">
             <td>
-              <strong>${h.city}</strong>
-              <div style="margin-top:4px;">
-                <span class="inline-bar-bg"><span class="inline-bar-fill" style="width:${pct}%;"></span></span>
+              <div><strong>${h.city}</strong><span class="hub-hint">Details</span></div>
+              <div style="width:100%;max-width:130px;height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:5px;">
+                <div style="width:${pct}%;height:6px;background:#047857;border-radius:999px;"></div>
               </div>
             </td>
             <td class="num"><strong style="color:#065f46;">${fmt(h.broadUnique)}</strong></td>
             <td class="num" style="color:#92400e;">${fmt(h.strictUnique)}</td>
             <td class="num">${fmt(h.totalUnique)}</td>
-            <td class="num">${h.medianDays}d</td>
+            <td class="num">${h.broadDays}d</td>
           </tr>
         `;
       }).join("");
+
+      function buildHubTooltipHTML(idx, isPinned) {
+        const h = MUNICIPAL_HUBS[idx];
+        const broadCohortShare = ((h.broadUnique / 139076) * 100).toFixed(1);
+        const strictCohortShare = ((h.strictUnique / 71573) * 100).toFixed(1);
+        const broadRatio = (h.broadTotal / h.broadUnique).toFixed(2);
+        const broadPenetration = ((h.broadUnique / h.totalUnique) * 100).toFixed(2);
+        const strictPenetration = ((h.strictUnique / h.totalUnique) * 100).toFixed(2);
+
+        return `
+          <div class="gk-tt-header">
+            <div class="gk-tt-title">${h.city}</div>
+            <span class="gk-tt-badge">3-Cohort Hub Metrics</span>
+          </div>
+
+          <div class="gk-tt-row gk-tt-highlight">
+            <div class="gk-tt-cohort">
+              <span class="gk-tt-dot" style="background:#10b981;"></span>
+              <div>
+                <div>Broad AI (246 Skills)</div>
+                <div class="gk-tt-denom">${broadCohortShare}% of DFW Broad AI · ${broadRatio}× ratio</div>
+              </div>
+            </div>
+            <div class="gk-tt-metrics">
+              <div class="gk-tt-count">${fmt(h.broadUnique)} <span style="color:#6ee7b7;">unique</span></div>
+              <div class="gk-tt-denom">${fmt(h.broadTotal)} tot · ${h.broadIntensity} · ${h.broadDays}d</div>
+            </div>
+          </div>
+
+          <div class="gk-tt-row">
+            <div class="gk-tt-cohort">
+              <span class="gk-tt-dot" style="background:#f59e0b;"></span>
+              <div>
+                <div>Strict "AI" Tag</div>
+                <div class="gk-tt-denom">${strictCohortShare}% of DFW Strict AI</div>
+              </div>
+            </div>
+            <div class="gk-tt-metrics">
+              <div class="gk-tt-count">${fmt(h.strictUnique)} <span style="color:#fcd34d;">unique</span></div>
+              <div class="gk-tt-denom">${fmt(h.strictTotal)} tot · ${h.strictIntensity} · ${h.strictDays}d</div>
+            </div>
+          </div>
+
+          <div class="gk-tt-row">
+            <div class="gk-tt-cohort">
+              <span class="gk-tt-dot" style="background:#94a3b8;"></span>
+              <div>
+                <div>Total City Market</div>
+                <div class="gk-tt-denom">AI Share: ${broadPenetration}% Broad · ${strictPenetration}% Strict</div>
+              </div>
+            </div>
+            <div class="gk-tt-metrics">
+              <div class="gk-tt-count">${fmt(h.totalUnique)} <span style="color:#cbd5e1;">unique</span></div>
+              <div class="gk-tt-denom">${fmt(h.totalAll)} tot · ${h.totalIntensity} · ${h.totalDays}d</div>
+            </div>
+          </div>
+
+          <div class="gk-tt-foot">
+            Lightcast Q3 2026 (Jan 2020 – Nov 2026) · Posting Intensity &amp; Median Duration shown per cohort${isPinned ? " · <strong>Pinned</strong> (click outside or tap again to close)" : ""}
+          </div>
+        `;
+      }
+
+      function positionHubTooltip(clientX, clientY) {
+        tooltip.style.display = "block";
+        const ttRect = tooltip.getBoundingClientRect();
+        const pad = 14;
+        let left = clientX + 18;
+        let top = clientY - 28;
+
+        if (left + ttRect.width + pad > window.innerWidth) {
+          left = clientX - ttRect.width - 18;
+        }
+        if (left < pad) {
+          left = Math.max(pad, (window.innerWidth - ttRect.width) / 2);
+        }
+        if (top + ttRect.height + pad > window.innerHeight) {
+          top = window.innerHeight - ttRect.height - pad;
+        }
+        if (top < pad) {
+          top = pad;
+        }
+
+        tooltip.style.left = left + "px";
+        tooltip.style.top = top + "px";
+      }
+
+      function clearHubActive() {
+        tbody.querySelectorAll(".hub-row").forEach((el) => el.classList.remove("hub-active"));
+      }
+
+      tbody.querySelectorAll(".hub-row").forEach((row) => {
+        const idx = Number(row.dataset.index);
+
+        row.addEventListener("mousemove", (e) => {
+          if (pinnedIdx !== null && pinnedIdx !== idx) return;
+          clearHubActive();
+          row.classList.add("hub-active");
+          tooltip.innerHTML = buildHubTooltipHTML(idx, pinnedIdx === idx);
+          tooltip.setAttribute("aria-hidden", "false");
+          if (pinnedIdx === null) {
+            positionHubTooltip(e.clientX, e.clientY);
+          }
+        });
+
+        row.addEventListener("mouseleave", () => {
+          if (pinnedIdx !== null) return;
+          clearHubActive();
+          tooltip.style.display = "none";
+          tooltip.setAttribute("aria-hidden", "true");
+        });
+
+        row.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (pinnedIdx === idx) {
+            pinnedIdx = null;
+            tooltip.classList.remove("gk-pinned");
+            clearHubActive();
+            tooltip.style.display = "none";
+            tooltip.setAttribute("aria-hidden", "true");
+          } else {
+            pinnedIdx = idx;
+            tooltip.classList.add("gk-pinned");
+            clearHubActive();
+            row.classList.add("hub-active");
+            tooltip.innerHTML = buildHubTooltipHTML(idx, true);
+            tooltip.setAttribute("aria-hidden", "false");
+            const rect = row.getBoundingClientRect();
+            positionHubTooltip(e.clientX || rect.left + rect.width / 2, e.clientY || rect.top + 16);
+          }
+        });
+
+        row.addEventListener("focus", () => {
+          if (pinnedIdx !== null) return;
+          clearHubActive();
+          row.classList.add("hub-active");
+          tooltip.innerHTML = buildHubTooltipHTML(idx, false);
+          tooltip.setAttribute("aria-hidden", "false");
+          const rect = row.getBoundingClientRect();
+          positionHubTooltip(rect.left + rect.width * 0.5, rect.top + 12);
+        });
+
+        row.addEventListener("blur", () => {
+          if (pinnedIdx !== null) return;
+          clearHubActive();
+          tooltip.style.display = "none";
+          tooltip.setAttribute("aria-hidden", "true");
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (pinnedIdx !== null && !tbody.contains(e.target) && !tooltip.contains(e.target)) {
+          pinnedIdx = null;
+          tooltip.classList.remove("gk-pinned");
+          clearHubActive();
+          tooltip.style.display = "none";
+          tooltip.setAttribute("aria-hidden", "true");
+        }
+      });
     }
 
     function renderGatekeeping() {
@@ -2845,7 +2983,6 @@
         renderEcosystemExplorer();
       });
 
-      renderTaxonomyPills();
       renderMunicipalHubs();
       renderGatekeeping();
       renderEcosystemExplorer();
