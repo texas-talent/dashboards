@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Future of Jobs 2027: Interactive Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F6FA;--surface:#FFFFFF;--ink:#0F2238;--mute:#566A80;--line:#D9E1EA;--up:#0E8A8A;--down:#D1495B;--neu:#3B5B8C;--soft:#C9D6E6;--hi:#C98A00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1624;--surface:#142235;--ink:#E8EEF6;--mute:#9AABBF;--line:#243650;--up:#35C4C0;--down:#F0707F;--neu:#7FA2D6;--soft:#2C4263;--hi:#F2BE3A}}
+:root[data-theme="dark"]{--bg:#0C1624;--surface:#142235;--ink:#E8EEF6;--mute:#9AABBF;--line:#243650;--up:#35C4C0;--down:#F0707F;--neu:#7FA2D6;--soft:#2C4263;--hi:#F2BE3A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 60px}
+h1{font-weight:800;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-weight:800;font-size:1.35rem;margin:44px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);max-width:70ch;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.hero{display:grid;gap:22px;grid-template-columns:1.2fr 1fr;align-items:end}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.churn{display:flex;height:54px;border-radius:10px;overflow:hidden;margin-top:6px}
+.churn div{display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:800;cursor:default}
+.c-up{background:var(--up);width:62.9%}.c-down{background:var(--down);width:37.1%}
+.net{margin-top:8px;font-weight:800;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-top:26px}
+.kpi{cursor:help}.kpi b{display:block;font-size:2.1rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.kpi span{color:var(--mute);font-size:.88rem}.kpi small{display:block;margin-top:6px;font-size:.78rem;color:var(--mute)}
+.up{color:var(--up)}.down{color:var(--down)}.neu{color:var(--neu)}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.story{border-left:5px solid var(--neu)}.story.u{border-left-color:var(--up)}.story.d{border-left-color:var(--down)}.story.h{border-left-color:var(--hi)}
+.story h3{margin:0 0 4px;font-size:1.02rem}.story p{margin:0 0 10px;color:var(--mute);font-size:.92rem}
+button{font:inherit;cursor:pointer}
+.link{background:none;border:0;padding:0;color:var(--neu);font-weight:600;text-decoration:underline}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab,.seg button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:600}
+.tab[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.panel[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.card h3{margin:0 0 2px;font-size:1.02rem}.card .sub{font-size:.88rem;margin-bottom:10px}
+.cv{position:relative;width:100%}
+.seg{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}.seg button{padding:5px 12px;font-size:.85rem}
+.insight{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.9rem}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:300px}
+.waffle i{aspect-ratio:1;border-radius:50%;transition:opacity .15s}.waffle.dim i:not(.on){opacity:.15}
+.leg{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:.9rem}
+.leg button{background:none;border:0;text-align:left;color:var(--ink);padding:2px 0;display:flex;gap:8px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.meter{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;margin:3px 0 10px}.meter div{height:100%}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 11px;border-radius:8px;font-size:.82rem;max-width:260px;opacity:0;transition:opacity .12s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+footer{margin-top:44px;color:var(--mute);font-size:.82rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <p class="sub" style="margin-bottom:6px">World Economic Forum · Insight report, December 2026</p>
+    <h1>Future of Jobs 2027</h1>
+    <p class="sub">Employers expect more jobs created than lost by 2032, but the real story is how much work moves around underneath. Survey of 1,500+ employers across 55 economies and 28 industries, covering 24 million workers.</p>
+  </div>
+  <div class="card" aria-label="Job creation versus displacement 2027 to 2032">
+    <b>Where 345 million job movements land by 2032</b>
+    <div class="churn">
+      <div class="c-up" data-tip="217 million jobs created, equal to 15% of today’s employment (covered by the survey data).">217M created</div>
+      <div class="c-down" data-tip="128 million jobs displaced, equal to 9% of total employment.">128M displaced</div>
+    </div>
+    <div class="net up">Net gain: +89 million jobs (6%)</div>
+  </div>
+</header>
+
+<section class="kpis" aria-label="Key indicators">
+  <div class="card kpi" tabindex="0" data-tip="Jobs created across the five macrotrends, 2027 to 2032."><span>Jobs created</span><b class="up">217M</b><small>15% of today’s jobs</small></div>
+  <div class="card kpi" tabindex="0" data-tip="Jobs displaced across the five macrotrends."><span>Jobs displaced</span><b class="down">128M</b><small>9% of total employment</small></div>
+  <div class="card kpi" tabindex="0" data-tip="Churn is created plus displaced: 23% of the 1.48 billion formal jobs covered."><span>Labour market churn</span><b class="neu">23%</b><small>345M jobs in motion</small></div>
+  <div class="card kpi" tabindex="0" data-tip="Average share of workers’ core skills employers expect to change within five years. It was 39% in the 2025 survey."><span>Core skills changing</span><b class="neu">40%</b><small>vs 39% in 2025</small></div>
+  <div class="card kpi" tabindex="0" data-tip="Of 100 workers, 64 need training by 2032 (59 in 2025). 14 are unlikely to receive it (11 in 2025)."><span>Workers needing training</span><b class="down">64 of 100</b><small>up from 59 in 2025</small></div>
+  <div class="card kpi" tabindex="0" data-tip="Employers expect some workplace AI deployment in 79% of job roles. About 4 in 10 involve augmentation under human oversight; 38% more autonomous use."><span>Roles touched by AI</span><b class="up">79%</b><small>by 2032</small></div>
+</section>
+
+<h2>In brief</h2>
+<p class="sub">Five forces (technology, geopolitics, the economy, demographics and climate) will act together. AI is the most consequential: 60% of employers expect it to affect growth, and it drives both the most creation and the most displacement. Employers plan to transform their workforce rather than grow or shrink it: 59% will redesign jobs and 50% will move people from declining to growing roles. Skills are the bottleneck, and the ones in highest demand are also the hardest to hire.</p>
+
+<h2>Story highlights</h2>
+<div class="stories">
+  <div class="card story h"><h3>A small net hides a huge shake-up</h3><p>AI adds just +0.4M jobs net, yet technology overall moves 127M jobs: 75M created, 52M displaced.</p><button class="link" data-go="trends">See macrotrend impact</button></div>
+  <div class="card story u"><h3>The physical and care economy leads gains</h3><p>Agricultural workers, construction trades, nurses and food service roles add the most jobs in absolute numbers.</p><button class="link" data-go="jobs">See job outlook</button></div>
+  <div class="card story d"><h3>Clerical work falls hardest</h3><p>Postal workers (−30%), data entry clerks (−26%) and stock clerks (−25%) lead the decline. Web developers (−22%) and software testers (−16%) also appear.</p><button class="link" data-go="jobs">See declining roles</button></div>
+  <div class="card story"><h3>AI skills rank first, human skills fill the list</h3><p>AI literacy (53%) tops core skills, yet seven of the top 10 are non-technical, including resilience, creativity and curiosity.</p><button class="link" data-go="skills">See skills</button></div>
+  <div class="card story d"><h3>The readiness gap is widening</h3><p>Only 14% of employers expect training to pay back within three months, and 14 in 100 workers may get none.</p><button class="link" data-go="work">See the 100 workers</button></div>
+  <div class="card story h"><h3>Degrees matter less, apprenticeships return</h3><p>Just 23% of employers value degrees for assessing skills, about half the 2023 level. Early-career talent is the pool most often growing in importance (49%).</p><button class="link" data-go="work">See workforce strategy</button></div>
+</div>
+
+<h2>Explore the data</h2>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="jobs" aria-selected="true">Jobs</button>
+  <button class="tab" role="tab" data-tab="skills" aria-selected="false">Skills</button>
+  <button class="tab" role="tab" data-tab="trends" aria-selected="false">Trends</button>
+  <button class="tab" role="tab" data-tab="work" aria-selected="false">Workforce</button>
+</div>
+
+<section class="panel" id="p-jobs">
+  <div class="card"><h3>Fastest growing and declining jobs, 2027 to 2032</h3>
+    <p class="sub">Net growth as a share of each role’s current workforce, as projected by employers. Roles shown are those with figures stated in the report text.</p>
+    <div class="seg" role="group" aria-label="Filter roles"><button data-f="all" aria-pressed="true">All</button><button data-f="up" aria-pressed="false">Growing</button><button data-f="down" aria-pressed="false">Declining</button></div>
+    <div class="cv"><canvas id="c-jobs" role="img" aria-label="Diverging bar chart of fastest growing and declining jobs"></canvas></div>
+    <p class="insight">10 of the 15 fastest-growing roles are digital or data related. Most of the 15 fastest-declining roles are clerical, administrative or secretarial.</p>
+  </div>
+</section>
+
+<section class="panel" id="p-skills" hidden>
+  <div class="grid2">
+    <div class="card"><h3>Core skills in 2027</h3><p class="sub">Share of employers calling each skill core (top 10 of 34).</p><div class="cv"><canvas id="c-core" role="img" aria-label="Bar chart of top 10 core skills"></canvas></div></div>
+    <div class="card"><h3>Skills on the rise to 2032</h3><p class="sub">Share of employers expecting more use (right) or less use (left).</p><div class="cv"><canvas id="c-rise" role="img" aria-label="Diverging bar chart of skills expected to rise or fall in use"></canvas></div></div>
+  </div>
+  <p class="insight">Employers diverge on programming: 36% expect its use to rise while 24% expect it to fall.</p>
+</section>
+
+<section class="panel" id="p-trends" hidden>
+  <div class="grid2">
+    <div class="card"><h3>Trends driving business transformation</h3><p class="sub">Share of employers selecting each trend.</p><div class="cv"><canvas id="c-trend" role="img" aria-label="Bar chart of macrotrends by employer share"></canvas></div></div>
+    <div class="card"><h3>Jobs created and displaced by trend group</h3><p class="sub">Millions of jobs, 2027 to 2032. Hover for the net effect.</p><div class="cv"><canvas id="c-macro" role="img" aria-label="Stacked bar chart of jobs created and displaced by macrotrend group"></canvas></div></div>
+  </div>
+  <p class="insight">Only the macroeconomic and market context reduces jobs on net (−1M). Climate and energy is the most one-sided: +10M with almost no displacement.</p>
+</section>
+
+<section class="panel" id="p-work" hidden>
+  <div class="grid2">
+    <div class="card"><h3>If the world’s workforce were 100 people</h3><p class="sub">Training outlook to 2032. Hover a dot, or a legend item to isolate a group.</p>
+      <div class="waffle" id="waffle"></div><div class="leg" id="leg"></div></div>
+    <div class="card"><h3>AI risk: seeing it versus acting on it</h3><p class="sub">Share of employers on workforce skill erosion.</p>
+      <b>Observing the risk <span class="neu">53%</span></b><div class="meter"><div style="width:53%;background:var(--neu)"></div></div>
+      <b>Actively mitigating it <span class="down">29%</span></b><div class="meter"><div style="width:29%;background:var(--down)"></div></div>
+      <p class="sub" style="margin:0">By comparison, 47% are mitigating AI misuse and 43% are addressing unreliable outputs.</p></div>
+    <div class="card"><h3>Workforce strategies, 2027 to 2032</h3><p class="sub">Share of employers expecting to adopt each.</p><div class="cv"><canvas id="c-strat" role="img" aria-label="Bar chart of workforce strategies"></canvas></div></div>
+    <div class="card"><h3>What unlocks AI productivity?</h3><p class="sub">Share naming each as the greatest-potential strategy.</p><div class="cv"><canvas id="c-ai" role="img" aria-label="Bar chart of AI productivity strategies"></canvas></div></div>
+  </div>
+  <p class="insight">Only 12% of employers think traditional talent pipelines will be enough over the next five years.</p>
+</section>
+
+<footer>Source: World Economic Forum, Future of Jobs Report 2027 (December 2026), based on the Future of Jobs Survey 2026 (May to September 2026). Figures are employer expectations, not forecasts. Trend-group figures for “Not attributed” jobs are approximate (67M created, 48M displaced).</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const charts={},built={};let jobFilter='all';
+
+/* Shared tooltip for KPI cards, hero bars and waffle dots */
+const tip=$('#tip');
+function showTip(e){const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+  tip.textContent=t.dataset.tip;tip.style.opacity=1;
+  const r=t.getBoundingClientRect();let x=Math.min(r.left,innerWidth-280),y=r.bottom+8;
+  if(y+80>innerHeight)y=r.top-70;tip.style.left=Math.max(8,x)+'px';tip.style.top=y+'px'}
+document.addEventListener('mouseover',showTip);document.addEventListener('focusin',showTip);
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest('[data-tip]'))tip.style.opacity=0});
+document.addEventListener('focusout',()=>tip.style.opacity=0);
+
+/* Data (all values from the report) */
+const JOBS=[['Security management specialists',44],['Process automation specialists',43],['AI and machine learning specialists',38],['Internet of things specialists',35],['Data warehousing specialists',35],['Information security analysts',34],['Mathematicians, actuaries, statisticians',33],['Nurses',33],['Full stack engineers',32],['Big data specialists',31],['Broadcasting technicians',29],['Data analysts and scientists',25],
+ ['Web developers',-22],['Software testers',-16],['Cashiers',-16],['Telemarketers',-14],['Material-recording and stock clerks',-25],['Data entry clerks',-26],['Postal workers',-30]].sort((a,b)=>b[1]-a[1]);
+const CORE=[['AI literacy',53],['AI, automation and data application',52],['Agility, flexibility and resilience',46],['Analytical and systems thinking',45],['Creative thinking',42],['Leadership and social influence',39],['Curiosity and lifelong learning',39],['Collaboration',39],['Technological literacy (excl. AI)',33],['Customer service orientation',31]];
+const RISE=[['AI literacy',82,5],['AI, automation and data',80,5],['Cybersecurity and networks',68,6],['Technological literacy',64,6],['Agility and resilience',63,5],['Creative thinking',62,7],['Analytical thinking',59,6],['Curiosity and lifelong learning',57,7],['Programming',36,24]];
+const TREND=[['Generative and agentic AI',60],['Digital infrastructure and access',39],['Cybersecurity and digital trust',37],['Geopolitical tensions and conflict',34],['Ageing, declining working-age populations',32],['Higher interest rates',28],['Low or uneven global growth',27],['Cloud, edge and compute',27],['Growing working-age and youth populations',24],['Rising tariffs and import barriers',24],['Climate adaptation and energy regulation',23]];
+const MACRO=[['Technology',75,52,23],['Demographics',33,11,22],['Geopolitics',21,5,16],['Climate and energy',11,1,10],['Macro and market',10,11,-1],['Not attributed',67,48,19]];
+const STRAT=[['Restructure jobs to new tasks',59],['Move staff from declining to growing roles',50],['Shift roles across locations',30],['Increase permanent hiring',25],['Slow or freeze hiring in roles',22],['Increase outsourcing',20],['Reduce headcount via attrition',18],['Reduce headcount via downsizing',17],['Expand fixed-term contracts',17]];
+const AIP=[['Build workforce AI skills',44],['Integrate AI with enterprise systems',42],['Automate existing tasks',38],['Improve data quality and governance',33],['Redesign work and structures',26],['Align leadership KPIs and incentives',20],['Improve product quality or personalization',20],['Reallocate workers to higher-value tasks',19],['Develop new products and services',15]];
+
+function mk(id,cfg,rows){const c=$('#'+id);c.parentElement.style.height=(rows*30+56)+'px';charts[id]?.destroy();charts[id]=new Chart(c,cfg)}
+function hopts(extra={}){const m=cv('--mute'),l=cv('--line');return{indexAxis:'y',maintainAspectRatio:false,responsive:true,
+ plugins:{legend:{display:false},tooltip:{padding:10,cornerRadius:8}},
+ scales:{x:{grid:{color:l},ticks:{color:m,callback:v=>v+'%'},...(extra.x||{})},y:{grid:{display:false},ticks:{color:m,font:{size:11}},...(extra.y||{})}}}}
+const trunc=s=>s.length>30?s.slice(0,28)+'…':s;
+
+const B={
+ jobs(){const d=JOBS.filter(r=>jobFilter==='all'||(jobFilter==='up'?r[1]>0:r[1]<0));
+  const o=hopts();o.plugins.tooltip.callbacks={label:c=>` ${c.raw>0?'+':''}${c.raw}% net change in current workforce`};
+  mk('c-jobs',{type:'bar',data:{labels:d.map(r=>r[0]),datasets:[{data:d.map(r=>r[1]),backgroundColor:d.map(r=>r[1]>0?cv('--up'):cv('--down')),borderRadius:4}]},options:o},d.length)},
+ skills(){let o=hopts();o.plugins.tooltip.callbacks={label:c=>` ${c.raw}% of employers call it core`};
+  mk('c-core',{type:'bar',data:{labels:CORE.map(r=>r[0]),datasets:[{data:CORE.map(r=>r[1]),backgroundColor:CORE.map((r,i)=>i<2?cv('--hi'):cv('--neu')),borderRadius:4}]},options:o},10);
+  o=hopts({x:{stacked:true,min:-40,max:100,grid:{color:cv('--line')},ticks:{color:cv('--mute'),callback:v=>Math.abs(v)+'%'}},y:{stacked:true,grid:{display:false},ticks:{color:cv('--mute'),font:{size:11}}}});
+  o.plugins.legend={display:true,labels:{color:cv('--mute')}};o.plugins.tooltip.callbacks={label:c=>` ${c.dataset.label}: ${Math.abs(c.raw)}% of employers`};
+  mk('c-rise',{type:'bar',data:{labels:RISE.map(r=>r[0]),datasets:[{label:'Use will increase',data:RISE.map(r=>r[1]),backgroundColor:cv('--up'),borderRadius:3},{label:'Use will decrease',data:RISE.map(r=>-r[2]),backgroundColor:cv('--down'),borderRadius:3}]},options:o},9)},
+ trends(){let o=hopts();o.plugins.tooltip.callbacks={label:c=>` ${c.raw}% of employers selected this trend`};
+  mk('c-trend',{type:'bar',data:{labels:TREND.map(r=>trunc(r[0])),datasets:[{data:TREND.map(r=>r[1]),backgroundColor:TREND.map((r,i)=>i==0?cv('--hi'):cv('--neu')),borderRadius:4}]},options:o},11);
+  o=hopts({x:{stacked:true,grid:{color:cv('--line')},ticks:{color:cv('--mute'),callback:v=>Math.abs(v)+'M'}},y:{stacked:true,grid:{display:false},ticks:{color:cv('--mute'),font:{size:11}}}});
+  o.plugins.legend={display:true,labels:{color:cv('--mute')}};
+  o.plugins.tooltip.callbacks={label:c=>` ${c.dataset.label}: ${Math.abs(c.raw)}M`,afterBody:i=>{const m=MACRO[i[0].dataIndex][3];return `Net effect: ${m>0?'+':''}${m}M jobs`}};
+  mk('c-macro',{type:'bar',data:{labels:MACRO.map(r=>r[0]),datasets:[{label:'Created',data:MACRO.map(r=>r[1]),backgroundColor:cv('--up'),borderRadius:3},{label:'Displaced',data:MACRO.map(r=>-r[2]),backgroundColor:cv('--down'),borderRadius:3}]},options:o},6)},
+ work(){let o=hopts();o.plugins.tooltip.callbacks={label:c=>` ${c.raw}% of employers`};
+  mk('c-strat',{type:'bar',data:{labels:STRAT.map(r=>trunc(r[0])),datasets:[{data:STRAT.map(r=>r[1]),backgroundColor:STRAT.map((r,i)=>i<2?cv('--up'):cv('--soft')),borderRadius:4}]},options:o},9);
+  o=hopts();o.plugins.tooltip.callbacks={label:c=>` ${c.raw}% of employers`};
+  mk('c-ai',{type:'bar',data:{labels:AIP.map(r=>trunc(r[0])),datasets:[{data:AIP.map(r=>r[1]),backgroundColor:AIP.map((r,i)=>i==0?cv('--hi'):cv('--soft')),borderRadius:4}]},options:o},9)}
+};
+function show(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  $$('.panel').forEach(p=>p.hidden=p.id!=='p-'+t);if(!built[t]){B[t]();built[t]=1}}
+$$('.tab').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+$$('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);$('.tabs').scrollIntoView({behavior:'smooth'})});
+$$('.seg button').forEach(b=>b.onclick=()=>{jobFilter=b.dataset.f;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));B.jobs()});
+
+/* 100 workers waffle */
+const G=[['No training needed',36,'--soft','Employers expect these workers to be fine without further training.'],['Upskilled on the job',31,'--up','Can be upskilled while staying in their current role.'],['Reskilled and redeployed',19,'--hi','Need reskilling and a move into a different role.'],['Unlikely to receive training',14,'--down','Employers see no relevant training coming for these workers (11 in 2025).']];
+const wf=$('#waffle'),lg=$('#leg');
+G.forEach((g,gi)=>{for(let i=0;i<g[1];i++){const e=document.createElement('i');e.dataset.g=gi;e.dataset.tip=`${g[0]}: ${g[1]} of 100. ${g[3]}`;e.style.background=`var(${g[2]})`;wf.append(e)}
+ const b=document.createElement('button');b.innerHTML=`<span class="dot" style="background:var(${g[2]})"></span>${g[0]}: <b>${g[1]}</b>`;
+ const on=()=>{wf.classList.add('dim');$$('#waffle i').forEach(x=>x.classList.toggle('on',x.dataset.g==gi))},off=()=>{wf.classList.remove('dim')};
+ b.onmouseenter=on;b.onfocus=on;b.onmouseleave=off;b.onblur=off;lg.append(b)});
+
+/* Re-render charts when the colour scheme changes */
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{const t=$('.tab[aria-selected="true"]').dataset.tab;Object.keys(built).forEach(k=>delete built[k]);show(t)});
+Chart.defaults.font.family="Manrope,system-ui,sans-serif";
+show('jobs');
+</script>
+</body>
+</html>
